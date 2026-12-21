@@ -1,0 +1,16 @@
+{
+  "name": "2027 내 돈 계산기",
+  "short_name": "내돈계산기",
+  "description": "2027년 바뀌는 4대보험·최저임금·실업급여·세금 계산기와 캘린더 가계부",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#111214",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

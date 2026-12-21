@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 내 돈 계산기 · 캘린더 가계부 + 4대보험·실수령·실업급여</title>
+<meta name="description" content="2027년 최저임금 10,700원, 국민연금 5.0%, 프리랜서 2.2%, 실업급여 하한액 68,480원, 근로장려금, 월세 세액공제, 연봉 실수령, 대출이자, 퇴직금, 캘린더 가계부까지 한곳에서 계산하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 내 돈 계산기 · 가계부 + 9종 금융 계산">
+<meta property="og:description" content="2027년 바뀌는 4대보험·최저임금·실업급여·월세 공제·프리랜서 2.2% 비교와 캘린더 가계부를 무료로 바로 써 보세요.">
+<meta name="theme-color" content="#111214">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --fill-strong: #E6E9EE;
+    --text: #111214;
+    --quiet: #646A73;
+    --faint: #98A0AA;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --red: #D9383A;
+    --red-bg: rgba(217, 56, 58, 0.10);
+    --green: #0F8A5F;
+    --green-bg: rgba(15, 138, 95, 0.10);
+    --amber: #B26B00;
+    --amber-bg: rgba(178, 107, 0, 0.11);
+    --blue: #1D68D8;
+    --blue-bg: rgba(29, 104, 216, 0.10);
+    --radius-card: 20px;
+    --radius-inner: 12px;
+    --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --fill-strong: rgba(255, 255, 255, 0.12);
+      --text: #F4F5F7;
+      --quiet: #AEB4BE;
+      --faint: #777E8A;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #FF6B6E;
+      --red-bg: rgba(255, 107, 110, 0.16);
+      --green: #3CD09A;
+      --green-bg: rgba(60, 208, 154, 0.15);
+      --amber: #F5B449;
+      --amber-bg: rgba(245, 180, 73, 0.16);
+      --blue: #6EA8FF;
+      --blue-bg: rgba(110, 168, 255, 0.16);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 20px 16px calc(38px + env(safe-area-inset-bottom));
+  }
+
+  header {
+    padding: 4px 2px 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+
+  /* Featured ledger tab + 9-tab compact 3x3 grid */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab-btn.featured {
+    grid-column: 1 / -1;
+    font-size: 14.5px;
+  }
+  @media (min-width: 760px) {
+    .tabs {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .tab-btn.featured {
+      grid-column: 1 / -1;
+    }
+    .tab-btn { font-size: 13px; padding: 0 8px; }
+  }
+  /* Calendar ledger */
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cal-month {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .cal-nav {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .cal-nav:active { transform: scale(0.96); }
+  .cal-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 6px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .cal-day {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    min-height: 52px;
+    padding: 4px 2px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    cursor: pointer;
+    min-width: 0;
+    transition: background-color 120ms ease-out, transform 120ms ease-out;
+  }
+  .cal-day:active { transform: scale(0.96); }
+  .cal-day.empty { pointer-events: none; }
+  .cal-day.today { background: var(--fill); }
+  .cal-day.selected { background: var(--key); color: var(--on-key); }
+  .cal-num { font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .cal-amt {
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+    max-width: 100%;
+  }
+  .cal-amt.inc { color: var(--green); }
+  .cal-amt.exp { color: var(--red); }
+  .cal-day.selected .cal-amt.inc,
+  .cal-day.selected .cal-amt.exp { color: var(--on-key); opacity: 0.9; }
+  .ledger-sum {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .ledger-sum .compare-box { padding: 10px 12px; }
+  .ledger-sum .v { font-size: 15px; }
+  .ledger-del {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 44px;
+    min-height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .ledger-del:active { transform: scale(0.95); }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 0 8px;
+    min-height: 44px;
+    border-radius: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .tab-btn:active { transform: scale(0.97); }
+  .tab-btn[aria-selected="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Layout grid */
+  .panel { display: none; }
+  .panel.active {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .panel.active {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      align-items: start;
+      gap: 16px;
+    }
+    .panel .span-all {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    min-width: 0;
+  }
+  .card-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-label {
+    font-size: 13px;
+    color: var(--quiet);
+    margin: 0 0 6px;
+  }
+  .hero-value {
+    font-size: 33px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin: 0;
+  }
+  .hero-value .unit {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-left: 3px;
+  }
+  .hero-value.up { color: var(--red); }
+  .hero-value.good { color: var(--green); }
+  .hero-value.neutral { color: var(--text); }
+
+  .hero-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .compare-box {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 12px 14px;
+    min-width: 0;
+  }
+  .compare-box .k {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 3px;
+  }
+  .compare-box .v {
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .field-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .field-hint {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 0 14px;
+    height: 48px;
+    transition: box-shadow 120ms ease-out;
+  }
+  .input-wrap:focus-within {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .input-wrap input[type="number"],
+  .input-wrap input[type="date"],
+  .input-wrap select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    width: 100%;
+    min-width: 0;
+    outline: none;
+  }
+  .input-wrap input[type="number"]::-webkit-outer-spin-button,
+  .input-wrap input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .input-unit {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--quiet);
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  .date-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 390px) {
+    .date-grid { grid-template-columns: 1fr; }
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .seg.seg-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg.seg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .seg-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .seg-btn:active { transform: scale(0.97); }
+  .seg-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 12px;
+    min-height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 6px 0;
+    cursor: pointer;
+  }
+  .toggle-text { font-size: 14px; font-weight: 600; }
+  .toggle-desc {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+  .switch {
+    appearance: none;
+    position: relative;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--fill-strong);
+    cursor: pointer;
+    transition: background-color 150ms ease-out;
+    margin: 0;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    transition: transform 150ms ease-out;
+  }
+  .switch:checked { background: var(--key); }
+  .switch:checked::after {
+    transform: translateX(20px);
+    background: var(--on-key);
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 6px 0;
+  }
+  .row-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .row-name {
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .row-meta { font-size: 12px; color: var(--quiet); }
+  .row-right { text-align: right; white-space: nowrap; }
+  .row-val { font-size: 15px; font-weight: 700; }
+  .row-diff { font-size: 12px; font-weight: 600; }
+  .diff-up { color: var(--red); }
+  .diff-good { color: var(--green); }
+  .diff-zero { color: var(--quiet); }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    line-height: 1.3;
+  }
+  .tag.fixed { background: var(--green-bg); color: var(--green); }
+  .tag.decided { background: var(--blue-bg); color: var(--blue); }
+  .tag.pending { background: var(--amber-bg); color: var(--amber); }
+
+  .note {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+  .note strong { color: var(--text); }
+
+  .share-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .btn-main {
+    appearance: none;
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    flex: 1;
+    transition: transform 120ms ease-out;
+  }
+  .btn-main:active { transform: scale(0.97); }
+
+  .copy-box {
+    display: none;
+    margin-top: 10px;
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+    white-space: pre-wrap;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .copy-box.open { display: block; }
+
+  footer {
+    margin-top: 18px;
+    padding: 0 4px;
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+  footer a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 6px;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>2027 내 돈 계산기</h1>
+    <p class="sub">2026년 12월 21일 기준 · 캘린더 가계부 + 9가지 돈·세금 계산기</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="계산기 항목">
+    <button class="tab-btn featured" role="tab" data-tab="ledger" aria-selected="false">캘린더 가계부</button>
+    <button class="tab-btn" role="tab" data-tab="sal" aria-selected="true">연봉 실수령</button>
+    <button class="tab-btn" role="tab" data-tab="ins" aria-selected="false">4대보험</button>
+    <button class="tab-btn" role="tab" data-tab="free" aria-selected="false">프리랜서</button>
+    <button class="tab-btn" role="tab" data-tab="unemp" aria-selected="false">실업급여</button>
+    <button class="tab-btn" role="tab" data-tab="loan" aria-selected="false">대출이자</button>
+    <button class="tab-btn" role="tab" data-tab="eitc" aria-selected="false">근로장려금</button>
+    <button class="tab-btn" role="tab" data-tab="sev" aria-selected="false">퇴직금</button>
+    <button class="tab-btn" role="tab" data-tab="wage" aria-selected="false">최저임금</button>
+    <button class="tab-btn" role="tab" data-tab="rent" aria-selected="false">월세 공제</button>
+  </div>
+
+  <!-- 0. 캘린더 가계부 -->
+  <section class="panel" id="panel-ledger" role="tabpanel">
+    <div class="card">
+      <div class="cal-head">
+        <button type="button" class="cal-nav" id="cal-prev" aria-label="이전 달">‹</button>
+        <div class="cal-month" id="cal-month-label">2026년 12월</div>
+        <button type="button" class="cal-nav" id="cal-next" aria-label="다음 달">›</button>
+      </div>
+      <div class="ledger-sum">
+        <div class="compare-box">
+          <div class="k">이번 달 수입</div>
+          <div class="v" id="lg-inc" style="color:var(--green)">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">이번 달 지출</div>
+          <div class="v" id="lg-exp" style="color:var(--red)">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">잔액</div>
+          <div class="v" id="lg-net">0원</div>
+        </div>
+      </div>
+      <div class="cal-week">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" id="lg-selected-title">오늘 내역 추가</h2>
+      <div class="field">
+        <div class="seg seg-2" id="lg-kind">
+          <button type="button" class="seg-btn active" data-val="exp">지출</button>
+          <button type="button" class="seg-btn" data-val="inc">수입</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="lg-amt">금액</label>
+          <span class="field-hint">원 단위</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="lg-amt" inputmode="numeric" min="0" step="1000" placeholder="예: 15000">
+          <span class="input-unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="lg-memo">메모</label>
+          <span class="field-hint">식비·월급 등</span>
+        </div>
+        <div class="input-wrap">
+          <input type="text" id="lg-memo" placeholder="예: 점심, 커피, 알바비" style="border:0;background:transparent;color:var(--text);font:inherit;font-size:15px;font-weight:600;width:100%;outline:none;">
+        </div>
+        <div class="chips" id="lg-memo-chips">
+          <button type="button" class="chip" data-memo="식비">식비</button>
+          <button type="button" class="chip" data-memo="카페">카페</button>
+          <button type="button" class="chip" data-memo="교통">교통</button>
+          <button type="button" class="chip" data-memo="생활">생활</button>
+          <button type="button" class="chip" data-memo="월급">월급</button>
+        </div>
+      </div>
+      <div class="share-row">
+        <button type="button" class="btn-main" id="lg-add">기록 추가</button>
+      </div>
+      <div class="rows" id="lg-day-list" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- 1. 연봉 실수령액 -->
+  <section class="panel active" id="panel-sal" role="tabpanel">
+    <div class="card">
+      <h2 class="card-title">연봉 입력</h2>
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="sal-annual">세전 연봉</label>
+          <span class="field-hint">식대 비과세 월 20만 포함 가정</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="sal-annual" inputmode="numeric" min="1200" max="20000" step="100" value="3600">
+          <span class="input-unit">만원</span>
+        </div>
+        <div class="chips" data-target="sal-annual">
+          <button type="button" class="chip" data-val="2800">2,800만</button>
+          <button type="button" class="chip" data-val="3600">3,600만</button>
+          <button type="button" class="chip" data-val="4500">4,500만</button>
+          <button type="button" class="chip" data-val="6000">6,000만</button>
+          <button type="button" class="chip" data-val="8000">8,000만</button>
+        </div>
+      </div>
+
+      <label class="toggle-row" for="sal-ei-new">
+        <span>
+          <span class="toggle-text">2027년 고용보험 1.0% 개정안 포함</span>
+          <span class="toggle-desc">공포 전 정부안 · 꺼두면 0.9% 유지</span>
+        </span>
+        <input type="checkbox" class="switch" id="sal-ei-new" checked>
+      </label>
+    </div>
+
+    <div class="card">
+      <p class="hero-label">2027년 예상 월 실수령액 (본인 1인 기준)</p>
+      <p class="hero-value neutral" id="sal-hero">0<span class="unit">원</span></p>
+      <div class="hero-compare">
+        <div class="compare-box">
+          <div class="k">2026년 월 실수령</div>
+          <div class="v" id="sal-2026">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">매달 변화</div>
+          <div class="v" id="sal-diff">0원</div>
+        </div>
+      </div>
+      <div class="note" id="sal-note"></div>
+      <div class="share-row">
+        <button type="button" class="btn-main" data-copy="sal">공유용 요약 보기</button>
+      </div>
+    </div>
+
+    <div class="card span-all">
+      <h2 class="card-title">월 공제 내역 (2027년 기준)</h2>
+      <div class="rows" id="sal-rows"></div>
+      <div class="note">
+        2026.02.27 개정 근로소득 간이세액표(1인 본인, 원천징수 100%) + 식대 비과세 월 20만 원 기준 추정치예요. 부양가족·자녀가 있으면 소득세가 더 줄어들어요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 4대보험 -->
+  <section class="panel" id="panel-ins" role="tabpanel">
+    <div class="card">
+      <h2 class="card-title">월급 입력</h2>
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="ins-salary">월 세전 급여</label>
+          <span class="field-hint">만원 단위</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="ins-salary" inputmode="decimal" min="0" max="5000" step="10" value="300">
+          <span class="input-unit">만원</span>
+        </div>
+        <div class="chips" data-target="ins-salary">
+          <button type="button" class="chip" data-val="224">224만(최저)</button>
+          <button type="button" class="chip" data-val="250">250만</button>
+          <button type="button" class="chip" data-val="300">300만</button>
+          <button type="button" class="chip" data-val="400">400만</button>
+          <button type="button" class="chip" data-val="500">500만</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="ins-nontax">비과세 식대 등</label>
+          <span class="field-hint">건보·고용 제외</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="ins-nontax" inputmode="decimal" min="0" max="100" step="5" value="20">
+          <span class="input-unit">만원</span>
+        </div>
+      </div>
+
+      <label class="toggle-row" for="ins-ei-new">
+        <span>
+          <span class="toggle-text">고용보험 2.0% 개정안 반영</span>
+          <span class="toggle-desc">공포 전 정부안 (근로자 0.9% → 1.0%)</span>
+        </span>
+        <input type="checkbox" class="switch" id="ins-ei-new">
+      </label>
+    </div>
+
+    <div class="card">
+      <p class="hero-label">2027년 매달 더 내는 4대보험 (근로자 몫)</p>
+      <p class="hero-value up" id="ins-hero">+0<span class="unit">원</span></p>
+      <div class="hero-compare">
+        <div class="compare-box">
+          <div class="k">2026년 합계</div>
+          <div class="v" id="ins-2026-total">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">2027년 합계</div>
+          <div class="v" id="ins-2027-total">0원</div>
+        </div>
+      </div>
+      <div class="note" id="ins-yearly-note"></div>
+      <div class="share-row">
+        <button type="button" class="btn-main" data-copy="ins">공유용 요약 보기</button>
+      </div>
+    </div>
+
+    <div class="card span-all">
+      <h2 class="card-title">보험별 비교 (근로자 부담 기준)</h2>
+      <div class="rows" id="ins-rows"></div>
+      <div class="note">
+        국민연금 상한은 659만 원·하한은 41만 원 기준(2027년 6월까지). 실제 고지액은 절사 방식에 따라 10~20원 차이가 날 수 있어요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 프리랜서 -->
+  <section class="panel" id="panel-free" role="tabpanel">
+    <div class="card">
+      <h2 class="card-title">정산 금액 입력</h2>
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="free-amount">월 지급액 (세전)</label>
+          <span class="field-hint">부가세 제외</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="free-amount" inputmode="decimal" min="0" max="5000" step="10" value="300">
+          <span class="input-unit">만원</span>
+        </div>
+        <div class="chips" data-target="free-amount">
+          <button type="button" class="chip" data-val="100">100만</button>
+          <button type="button" class="chip" data-val="300">300만</button>
+          <button type="button" class="chip" data-val="500">500만</button>
+          <button type="button" class="chip" data-val="1000">1,000만</button>
+        </div>
+      </div>
+      <div class="note" style="margin-top:4px">
+        일한 날이 아니라 <strong>돈 받는 날</strong> 기준이에요. 2026년 12월 작업 대금도 2027년 1월에 받으면 2.2%만 떼고 들어와요.
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="hero-label">매달 통장에 더 남는 금액 (3.3% → 2.2%)</p>
+      <p class="hero-value neutral" id="free-hero">+0<span class="unit">원</span></p>
+      <div class="hero-compare">
+        <div class="compare-box">
+          <div class="k">기존 3.3% 실수령</div>
+          <div class="v" id="free-2026-net">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">2027년 2.2% 실수령</div>
+          <div class="v" id="free-2027-net">0원</div>
+        </div>
+      </div>
+      <div class="note" id="free-note"></div>
+      <div class="share-row">
+        <button type="button" class="btn-main" data-copy="free">공유용 요약 보기</button>
+      </div>
+    </div>
+
+    <div class="card span-all">
+      <h2 class="card-title">꼭 확인하세요 <span class="tag pending">공포 전</span></h2>
+      <div class="note" style="margin-top:0">
+        <strong>세금 자체가 줄어드는 건 아니에요.</strong> 미리 떼는 돈만 줄어서 <strong>2028년 5월 종합소득세 신고</strong> 때 덜 낸 만큼 추가 납부하거나 환급이 줄어들어요. 의료보건·보험모집인·방문판매·음료품 배달은 3.3% 그대로예요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 실업급여 -->
+  <section class="panel" id="panel-unemp" role="tabpanel">
+    <div class="card">
+      <h2 class="card-title">이직 조건 입력</h2>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">만 나이</span>
+          <span class="field-hint">소정급여일수 구분</span>
+        </div>
+        <div class="seg seg-2" id="unemp-age">
+          <button type="button" class="seg-btn active" data-val="under50">50세 미만</button>
+          <button type="button" class="seg-btn" data-val="over50">50세 이상 · 장애인</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">고용보험 가입기간</span>
+        </div>
+        <div class="seg seg-4" id="unemp-period">
+          <button type="button" class="seg-btn" data-val="0">1년 미만</button>
+          <button type="button" class="seg-btn active" data-val="1">1~3년</button>
+          <button type="button" class="seg-btn" data-val="3">3~5년</button>
+          <button type="button" class="seg-btn" data-val="5">5~10년</button>
+        </div>
+        <div class="chips" style="margin-top:6px">
+          <button type="button" class="chip" id="unemp-10y">10년 이상</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="unemp-monthly">퇴직 전 월평균 세전 급여</label>
+          <span class="field-hint">1일 8시간 기준</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="unemp-monthly" inputmode="numeric" min="0" max="1500" step="10" value="300">
+          <span class="input-unit">만원</span>
+        </div>
+      </div>
+
+      <label class="toggle-row" for="unemp-cap-new">
+        <span>
+          <span class="toggle-text">상한액 103% 연동안 반영</span>
+          <span class="toggle-desc">공포 전 시행령안 (1일 약 70,568원)</span>
+        </span>
+        <input type="checkbox" class="switch" id="unemp-cap-new">
+      </label>
+    </div>
+
+    <div class="card">
+      <p class="hero-label">2027년 이직 시 총 예상 실업급여</p>
+      <p class="hero-value good" id="unemp-hero">0<span class="unit">원</span></p>
+      <div class="hero-compare">
+        <div class="compare-box">
+          <div class="k">1일 수급액</div>
+          <div class="v" id="unemp-daily">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">지급 일수</div>
+          <div class="v" id="unemp-days">0일</div>
+        </div>
+      </div>
+      <div class="note" id="unemp-note"></div>
+      <div class="share-row">
+        <button type="button" class="btn-main" data-copy="unemp">공유용 요약 보기</button>
+      </div>
+    </div>
+
+    <div class="card span-all">
+      <h2 class="card-title">2027년 상·하한 역전 주의 <span class="tag pending">개정안 공포 전</span></h2>
+      <div class="note" style="margin-top:0">
+        2027년 최저임금(10,700원) 기준 하한액은 <strong>하루 68,480원</strong>(월 30일 약 205만 원)으로 확정됐어요. 현행 시행령 상한액(68,100원)보다 380원 높아 법상 하한액이 우선 적용되고, 정부 입법예고안(103% 연동·약 70,568원)이 공포되면 상한액이 올라가요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 대출이자 -->
+  <section class="panel" id="panel-loan" role="tabpanel">
+    <div class="card">
+      <h2 class="card-title">대출 조건 입력</h2>
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="loan-amount">대출 원금</label>
+          <span class="field-hint">만원 단위</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="loan-amount" inputmode="numeric" min="100" max="300000" step="100" value="3000">
+          <span class="input-unit">만원</span>
+        </div>
+        <div class="chips" data-target="loan-amount">
+          <button type="button" class="chip" data-val="1000">1,000만</button>
+          <button type="button" class="chip" data-val="3000">3,000만</button>
+          <button type="button" class="chip" data-val="5000">5,000만</button>
+          <button type="button" class="chip" data-val="10000">1억</button>
+          <button type="button" class="chip" data-val="30000">3억</button>
+        </div>
+      </div>
+
+      <div class="date-grid field">
+        <div>
+          <div class="field-head"><label class="field-label" for="loan-rate">연 금리</label></div>
+          <div class="input-wrap">
+            <input type="number" id="loan-rate" inputmode="decimal" min="0" max="25" step="0.1" value="4.5">
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+        <div>
+          <div class="field-head"><label class="field-label" for="loan-years">대출 기간</label></div>
+          <div class="input-wrap">
+            <input type="number" id="loan-years" inputmode="numeric" min="1" max="50" step="1" value="5">
+            <span class="input-unit">년</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span class="field-label">상환 방식</span></div>
+        <div class="seg" id="loan-method">
+          <button type="button" class="seg-btn active" data-val="equal-pmt">원리금균등</button>
+          <button type="button" class="seg-btn" data-val="equal-prin">원금균등</button>
+          <button type="button" class="seg-btn" data-val="bullet">만기일시</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="hero-label" id="loan-hero-label">매달 내는 금액 (원금+이자)</p>
+      <p class="hero-value neutral" id="loan-hero">0<span class="unit">원</span></p>
+      <div class="hero-compare">
+        <div class="compare-box">
+          <div class="k">총 이자</div>
+          <div class="v" id="loan-interest">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">총 상환액</div>
+          <div class="v" id="loan-total">0원</div>
+        </div>
+      </div>
+      <div class="note" id="loan-note"></div>
+      <div class="share-row">
+        <button type="button" class="btn-main" data-copy="loan">공유용 요약 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 근로장려금 -->
+  <section class="panel" id="panel-eitc" role="tabpanel">
+    <div class="card">
+      <h2 class="card-title">가구·소득 입력</h2>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">가구 유형</span>
+          <span class="field-hint">배우자 소득 300만 기준</span>
+        </div>
+        <div class="seg" id="eitc-type">
+          <button type="button" class="seg-btn active" data-val="single">단독</button>
+          <button type="button" class="seg-btn" data-val="one">홑벌이</button>
+          <button type="button" class="seg-btn" data-val="dual">맞벌이</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="eitc-income">부부 합산 연 총소득</label>
+          <span class="field-hint">만원 단위</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="eitc-income" inputmode="numeric" min="0" max="7000" step="50" value="1800">
+          <span class="input-unit">만원</span>
+        </div>
+        <div class="chips" data-target="eitc-income">
+          <button type="button" class="chip" data-val="800">800만</button>
+          <button type="button" class="chip" data-val="1500">1,500만</button>
+          <button type="button" class="chip" data-val="2100">2,100만</button>
+          <button type="button" class="chip" data-val="3000">3,000만</button>
+          <button type="button" class="chip" data-val="4000">4,000만</button>
+        </div>
+      </div>
+
+      <label class="toggle-row" for="eitc-asset-half">
+        <span>
+          <span class="toggle-text">재산 1.7억 ~ 2.4억 미만</span>
+          <span class="toggle-desc">켜면 산정액의 50%만 지급 (2.4억 이상 제외)</span>
+        </span>
+        <input type="checkbox" class="switch" id="eitc-asset-half">
+      </label>
+    </div>
+
+    <div class="card">
+      <p class="hero-label">2027년 소득분 예상 근로장려금</p>
+      <p class="hero-value good" id="eitc-hero">0<span class="unit">원</span></p>
+      <div class="hero-compare">
+        <div class="compare-box">
+          <div class="k">2026년 기준</div>
+          <div class="v" id="eitc-2026">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">2027년 대비 차이</div>
+          <div class="v" id="eitc-diff">0원</div>
+        </div>
+      </div>
+      <div class="note" id="eitc-note"></div>
+      <div class="share-row">
+        <button type="button" class="btn-main" data-copy="eitc">공유용 요약 보기</button>
+      </div>
+    </div>
+
+    <div class="card span-all">
+      <h2 class="card-title">2027년 바뀌는 기준 <span class="tag pending">공포 전</span></h2>
+      <div class="note" style="margin-top:0">
+        단독 2,600만(최대 180만) · 홑벌이 3,700만(최대 310만) · 맞벌이 5,200만(최대 360만). <strong>개정 기준 첫 정기신청은 2028년 5월</strong>이고, 2027년 5월 신청분(2026년 소득)은 현행 기준이에요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 퇴직금 -->
+  <section class="panel" id="panel-sev" role="tabpanel">
+    <div class="card">
+      <h2 class="card-title">근무 기간·급여 입력</h2>
+      <div class="date-grid field">
+        <div>
+          <div class="field-head"><label class="field-label" for="sev-start">입사일</label></div>
+          <div class="input-wrap"><input type="date" id="sev-start" value="2025-01-02"></div>
+        </div>
+        <div>
+          <div class="field-head"><label class="field-label" for="sev-end">퇴직일</label></div>
+          <div class="input-wrap"><input type="date" id="sev-end" value="2027-01-04"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="sev-monthly">최근 3개월 월평균 세전 급여</label>
+          <span class="field-hint">식대 등 포함</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="sev-monthly" inputmode="decimal" min="0" max="5000" step="10" value="300">
+          <span class="input-unit">만원</span>
+        </div>
+        <div class="chips" data-target="sev-monthly">
+          <button type="button" class="chip" data-val="224">224만</button>
+          <button type="button" class="chip" data-val="250">250만</button>
+          <button type="button" class="chip" data-val="300">300만</button>
+          <button type="button" class="chip" data-val="400">400만</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="sev-bonus">연간 상여금·연차수당 합계</label>
+          <span class="field-hint">없으면 0</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="sev-bonus" inputmode="decimal" min="0" max="10000" step="10" value="0">
+          <span class="input-unit">만원</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="hero-label">예상 법정 퇴직금 (세전)</p>
+      <p class="hero-value neutral" id="sev-hero">0<span class="unit">원</span></p>
+      <div class="hero-compare">
+        <div class="compare-box">
+          <div class="k">총 재직일수</div>
+          <div class="v" id="sev-days">0일</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">1일 평균임금</div>
+          <div class="v" id="sev-daily">0원</div>
+        </div>
+      </div>
+      <div class="note" id="sev-note"></div>
+      <div class="share-row">
+        <button type="button" class="btn-main" data-copy="sev">공유용 요약 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 최저임금 -->
+  <section class="panel" id="panel-wage" role="tabpanel">
+    <div class="card">
+      <h2 class="card-title">근무 조건</h2>
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="wage-hours">하루 근무시간</label>
+          <span class="field-hint">휴게시간 제외</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="wage-hours" inputmode="decimal" min="1" max="12" step="0.5" value="8">
+          <span class="input-unit">시간</span>
+        </div>
+        <div class="chips" data-target="wage-hours">
+          <button type="button" class="chip" data-val="4">4시간</button>
+          <button type="button" class="chip" data-val="5">5시간</button>
+          <button type="button" class="chip" data-val="6">6시간</button>
+          <button type="button" class="chip" data-val="8">8시간</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="wage-days">주 근무일수</label>
+          <span class="field-hint">주 15시간 이상 주휴</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="wage-days" inputmode="numeric" min="1" max="7" step="1" value="5">
+          <span class="input-unit">일</span>
+        </div>
+        <div class="chips" data-target="wage-days">
+          <button type="button" class="chip" data-val="2">주 2일</button>
+          <button type="button" class="chip" data-val="3">주 3일</button>
+          <button type="button" class="chip" data-val="5">주 5일</button>
+        </div>
+      </div>
+
+      <label class="toggle-row" for="wage-weekly">
+        <span>
+          <span class="toggle-text">주휴수당 포함</span>
+          <span class="toggle-desc">주 15시간 이상 개근 시 자동 계산</span>
+        </span>
+        <input type="checkbox" class="switch" id="wage-weekly" checked>
+      </label>
+    </div>
+
+    <div class="card">
+      <p class="hero-label">2027년 예상 월급 (세전, 시급 10,700원)</p>
+      <p class="hero-value good" id="wage-hero">0<span class="unit">원</span></p>
+      <div class="hero-compare">
+        <div class="compare-box">
+          <div class="k">2026년 (10,320원)</div>
+          <div class="v" id="wage-2026-month">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">2027년 (10,700원)</div>
+          <div class="v" id="wage-2027-month">0원</div>
+        </div>
+      </div>
+      <div class="note" id="wage-detail-note"></div>
+      <div class="share-row">
+        <button type="button" class="btn-main" data-copy="wage">공유용 요약 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 월세 세액공제 -->
+  <section class="panel" id="panel-rent" role="tabpanel">
+    <div class="card">
+      <h2 class="card-title">내 월세 조건</h2>
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="rent-monthly">월세 금액</label>
+          <span class="field-hint">관리비 제외</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="rent-monthly" inputmode="numeric" min="0" max="500" step="5" value="110">
+          <span class="input-unit">만원</span>
+        </div>
+        <div class="chips" data-target="rent-monthly">
+          <button type="button" class="chip" data-val="60">60만</button>
+          <button type="button" class="chip" data-val="85">85만</button>
+          <button type="button" class="chip" data-val="110">110만</button>
+          <button type="button" class="chip" data-val="120">120만</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="rent-gross">연 총급여</label>
+          <span class="field-hint">8,000만원 이하 대상</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="rent-gross" inputmode="numeric" min="0" max="15000" step="100" value="6000">
+          <span class="input-unit">만원</span>
+        </div>
+        <div class="chips" data-target="rent-gross">
+          <button type="button" class="chip" data-val="3500">3,500만</button>
+          <button type="button" class="chip" data-val="5000">5,000만</button>
+          <button type="button" class="chip" data-val="6000">6,000만</button>
+          <button type="button" class="chip" data-val="7500">7,500만</button>
+        </div>
+      </div>
+
+      <label class="toggle-row" for="rent-youth">
+        <span>
+          <span class="toggle-text">청년 해당 (15~34세)</span>
+          <span class="toggle-desc">2027~2029년 지급분 소득 무관 17%</span>
+        </span>
+        <input type="checkbox" class="switch" id="rent-youth" checked>
+      </label>
+    </div>
+
+    <div class="card">
+      <p class="hero-label">2027년 지급분부터 늘어나는 공제액</p>
+      <p class="hero-value good" id="rent-hero">+0<span class="unit">원</span></p>
+      <div class="hero-compare">
+        <div class="compare-box">
+          <div class="k">2026년 기준</div>
+          <div class="v" id="rent-2026">0원</div>
+        </div>
+        <div class="compare-box">
+          <div class="k">2027년 기준</div>
+          <div class="v" id="rent-2027">0원</div>
+        </div>
+      </div>
+      <div class="note" id="rent-note"></div>
+      <div class="share-row">
+        <button type="button" class="btn-main" data-copy="rent">공유용 요약 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    본 계산기의 결과는 2026년 12월 21일 기준 참고용이며, 공포 전 항목은 최종 관보에 따라 달라질 수 있습니다. 모든 입력·가계부 기록은 내 기기(브라우저)에만 저장됩니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
+  const floor10 = (n) => Math.floor(n / 10) * 10;
+  const won = (n) => `${fmt(n)}원`;
+  const signedWon = (n) => `${n > 0 ? '+' : ''}${fmt(n)}원`;
+
+  const save = (k, v) => { try { localStorage.setItem(k, String(v)); } catch {} };
+  const load = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 1600);
+  }
+
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  function switchTab(id) {
+    tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
+    panels.forEach(p => p.classList.toggle('active', p.id === `panel-${id}`));
+    try { sessionStorage.setItem('active_tab', id); } catch {}
+  }
+  tabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  try {
+    const savedTab = sessionStorage.getItem('active_tab');
+    if (savedTab && document.getElementById(`panel-${savedTab}`)) switchTab(savedTab);
+  } catch {}
+
+  const els = {
+    salAnnual: document.getElementById('sal-annual'),
+    salEiNew: document.getElementById('sal-ei-new'),
+    insSalary: document.getElementById('ins-salary'),
+    insNontax: document.getElementById('ins-nontax'),
+    insEiNew: document.getElementById('ins-ei-new'),
+    freeAmount: document.getElementById('free-amount'),
+    unempMonthly: document.getElementById('unemp-monthly'),
+    unempCapNew: document.getElementById('unemp-cap-new'),
+    loanAmount: document.getElementById('loan-amount'),
+    loanRate: document.getElementById('loan-rate'),
+    loanYears: document.getElementById('loan-years'),
+    eitcIncome: document.getElementById('eitc-income'),
+    eitcAssetHalf: document.getElementById('eitc-asset-half'),
+    sevStart: document.getElementById('sev-start'),
+    sevEnd: document.getElementById('sev-end'),
+    sevMonthly: document.getElementById('sev-monthly'),
+    sevBonus: document.getElementById('sev-bonus'),
+    wageHours: document.getElementById('wage-hours'),
+    wageDays: document.getElementById('wage-days'),
+    wageWeekly: document.getElementById('wage-weekly'),
+    rentMonthly: document.getElementById('rent-monthly'),
+    rentGross: document.getElementById('rent-gross'),
+    rentYouth: document.getElementById('rent-youth'),
+  };
+
+  // Segmented states
+  let unempAge = load('unemp_age') || 'under50';
+  let unempPeriod = load('unemp_period') || '1';
+  let loanMethod = load('loan_method') || 'equal-pmt';
+  let eitcType = load('eitc_type') || 'single';
+
+  function bindSeg(id, getter, setter, saveKey, cb) {
+    const root = document.getElementById(id);
+    const sync = () => root.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === getter()));
+    root.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      setter(btn.dataset.val);
+      save(saveKey, btn.dataset.val);
+      sync();
+      cb();
+    });
+    sync();
+    return sync;
+  }
+
+  const syncUnempAge = bindSeg('unemp-age', () => unempAge, v => { unempAge = v; }, 'unemp_age', () => calcUnemp());
+  const syncUnempPeriodBase = bindSeg('unemp-period', () => unempPeriod, v => { unempPeriod = v; }, 'unemp_period', () => { sync10y(); calcUnemp(); });
+  const btn10y = document.getElementById('unemp-10y');
+  function sync10y() {
+    btn10y.classList.toggle('active', unempPeriod === '10');
+    syncUnempPeriodBase();
+  }
+  btn10y.addEventListener('click', () => {
+    unempPeriod = '10';
+    save('unemp_period', '10');
+    sync10y();
+    calcUnemp();
+  });
+  sync10y();
+
+  bindSeg('loan-method', () => loanMethod, v => { loanMethod = v; }, 'loan_method', () => calcLoan());
+  bindSeg('eitc-type', () => eitcType, v => { eitcType = v; }, 'eitc_type', () => calcEitc());
+
+  const keyMap = [
+    ['sal_annual', els.salAnnual, 'value'],
+    ['sal_ei_new', els.salEiNew, 'checked'],
+    ['ins_salary', els.insSalary, 'value'],
+    ['ins_nontax', els.insNontax, 'value'],
+    ['ins_ei_new', els.insEiNew, 'checked'],
+    ['free_amount', els.freeAmount, 'value'],
+    ['unemp_monthly', els.unempMonthly, 'value'],
+    ['unemp_cap_new', els.unempCapNew, 'checked'],
+    ['loan_amount', els.loanAmount, 'value'],
+    ['loan_rate', els.loanRate, 'value'],
+    ['loan_years', els.loanYears, 'value'],
+    ['eitc_income', els.eitcIncome, 'value'],
+    ['eitc_asset_half', els.eitcAssetHalf, 'checked'],
+    ['sev_start', els.sevStart, 'value'],
+    ['sev_end', els.sevEnd, 'value'],
+    ['sev_monthly', els.sevMonthly, 'value'],
+    ['sev_bonus', els.sevBonus, 'value'],
+    ['wage_hours', els.wageHours, 'value'],
+    ['wage_days', els.wageDays, 'value'],
+    ['wage_weekly', els.wageWeekly, 'checked'],
+    ['rent_monthly', els.rentMonthly, 'value'],
+    ['rent_gross', els.rentGross, 'value'],
+    ['rent_youth', els.rentYouth, 'checked'],
+  ];
+  keyMap.forEach(([k, el, prop]) => {
+    const v = load(k);
+    if (v !== null) {
+      if (prop === 'checked') el.checked = v === 'true';
+      else el.value = v;
+    }
+  });
+
+  function syncChips(targetId) {
+    const input = document.getElementById(targetId);
+    const group = document.querySelector(`.chips[data-target="${targetId}"]`);
+    if (!group || !input) return;
+    group.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('active', String(Number(input.value)) === String(Number(c.dataset.val)));
+    });
+  }
+  document.querySelectorAll('.chips[data-target]').forEach(group => {
+    const input = document.getElementById(group.dataset.target);
+    group.addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn || !input) return;
+      input.value = btn.dataset.val;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+
+  const lastCopy = {};
+
+  // 2026.02.27 간이세액표(1인 본인, 식대 비과세 20만 가정) 월 소득세+지방소득세 기준점
+  const TAX_TABLE_1P = [
+    [1200, 0], [2400, 16620], [2800, 26070], [3000, 32070], [3200, 37730],
+    [3600, 62480], [4000, 93080], [4500, 145320], [4800, 186180], [5000, 209680],
+    [5500, 271350], [6000, 338160], [7000, 464660], [8000, 671250], [9000, 880810],
+    [10000, 1085390], [12000, 1586820]
+  ];
+  function estimateIncomeTaxTotal(annualMan) {
+    if (annualMan <= 1200) return 0;
+    for (let i = 1; i < TAX_TABLE_1P.length; i++) {
+      const [x0, y0] = TAX_TABLE_1P[i - 1];
+      const [x1, y1] = TAX_TABLE_1P[i];
+      if (annualMan <= x1) {
+        return floor10(y0 + ((annualMan - x0) / (x1 - x0)) * (y1 - y0));
+      }
+    }
+    const extraMonth = (annualMan - 12000) * 10000 / 12;
+    return floor10(1586820 + extraMonth * 0.35 * 1.1);
+  }
+
+  function calcSocial(taxable, year, useEiNew) {
+    const npBase = taxable > 0 ? Math.min(6590000, Math.max(410000, taxable)) : 0;
+    const np = floor10(npBase * (year === 2027 ? 0.05 : 0.0475));
+    const hi = floor10(taxable * 0.03595);
+    const ltc = floor10(hi * ((year === 2027 ? 0.9994 : 0.9448) / 7.19));
+    const ei = floor10(taxable * ((year === 2027 && useEiNew) ? 0.01 : 0.009));
+    return { np, hi, ltc, ei, sum: np + hi + ltc + ei };
+  }
+
+  // 1. 연봉 실수령
+  function calcSal() {
+    const annualMan = Math.max(0, Number(els.salAnnual.value) || 0);
+    const grossMonth = Math.round((annualMan * 10000) / 12);
+    const taxable = Math.max(0, grossMonth - 200000);
+    const useEiNew = els.salEiNew.checked;
+
+    const tax = estimateIncomeTaxTotal(annualMan);
+    const s26 = calcSocial(taxable, 2026, false);
+    const s27 = calcSocial(taxable, 2027, useEiNew);
+
+    const net26 = grossMonth - s26.sum - tax;
+    const net27 = grossMonth - s27.sum - tax;
+    const diff = net27 - net26;
+
+    document.getElementById('sal-hero').innerHTML = `${fmt(net27)}<span class="unit">원</span>`;
+    document.getElementById('sal-2026').textContent = won(net26);
+    const diffEl = document.getElementById('sal-diff');
+    diffEl.textContent = diff === 0 ? '변동 없음' : signedWon(diff);
+    diffEl.style.color = diff < 0 ? 'var(--red)' : 'var(--text)';
+    document.getElementById('sal-note').innerHTML =
+      `월 세전 <strong>${won(grossMonth)}</strong>에서 4대보험 <strong>${won(s27.sum)}</strong> + 소득·지방세 <strong>${won(tax)}</strong>을 뺀 금액이에요. 1년 실수령 차이는 약 <strong>${signedWon(diff * 12)}</strong>예요.`;
+
+    document.getElementById('sal-rows').innerHTML = [
+      ['국민연금', s27.np, '5.0% (기존 4.75%)'],
+      ['건강보험', s27.hi, '3.595% 동결'],
+      ['장기요양보험', s27.ltc, '건보료의 13.90%'],
+      ['고용보험', s27.ei, useEiNew ? '1.0% 개정안' : '0.9% 현행'],
+      ['소득세+지방소득세', tax, '간이세액표 1인 기준'],
+    ].map(([name, v, meta]) => `
+      <div class="row">
+        <div class="row-left"><span class="row-name">${name}</span><span class="row-meta">${meta}</span></div>
+        <div class="row-right"><div class="row-val">-${won(v)}</div></div>
+      </div>`).join('');
+
+    lastCopy.sal =
+      `[2027 연봉 실수령] 연봉 ${fmt(annualMan)}만원 (본인 1인, 비과세 20만)\n` +
+      `• 월 세전: ${won(grossMonth)}\n• 2026년 실수령: ${won(net26)}\n• 2027년 실수령: ${won(net27)} (${signedWon(diff)}/월)\n` +
+      `• 4대보험 ${won(s27.sum)} / 소득·지방세 ${won(tax)}`;
+    syncChips('sal-annual');
+  }
+
+  // 2. 4대보험
+  function calcIns() {
+    const salaryMan = Math.max(0, Number(els.insSalary.value) || 0);
+    const nontaxMan = Math.max(0, Number(els.insNontax.value) || 0);
+    const taxable = Math.max(0, (salaryMan - nontaxMan) * 10000);
+    const useEiNew = els.insEiNew.checked;
+
+    const s26 = calcSocial(taxable, 2026, false);
+    const s27 = calcSocial(taxable, 2027, useEiNew);
+    const diff = s27.sum - s26.sum;
+
+    const hero = document.getElementById('ins-hero');
+    hero.innerHTML = `${diff >= 0 ? '+' : ''}${fmt(diff)}<span class="unit">원</span>`;
+    hero.className = `hero-value ${diff > 0 ? 'up' : 'neutral'}`;
+    document.getElementById('ins-2026-total').textContent = won(s26.sum);
+    document.getElementById('ins-2027-total').textContent = won(s27.sum);
+    document.getElementById('ins-yearly-note').textContent =
+      `1년 기준 약 ${signedWon(diff * 12)} 차이예요. (과세 월 보수 ${won(taxable)} 기준)`;
+
+    document.getElementById('ins-rows').innerHTML = [
+      { name: '국민연금', tag: ['fixed', '확정'], meta: '근로자 4.75% → 5.0%', v26: s26.np, v27: s27.np },
+      { name: '건강보험', tag: ['decided', '동결 의결'], meta: '근로자 3.595% 유지', v26: s26.hi, v27: s27.hi },
+      { name: '장기요양보험', tag: ['pending', '시행령 전'], meta: '건강보험료의 13.14% → 13.90%', v26: s26.ltc, v27: s27.ltc },
+      { name: '고용보험(실업급여)', tag: ['pending', useEiNew ? '개정안 적용' : '현행 유지'], meta: useEiNew ? '근로자 0.9% → 1.0% (정부안)' : '근로자 0.9% 유지', v26: s26.ei, v27: s27.ei },
+    ].map(it => {
+      const d = it.v27 - it.v26;
+      return `
+        <div class="row">
+          <div class="row-left">
+            <span class="row-name">${it.name} <span class="tag ${it.tag[0]}">${it.tag[1]}</span></span>
+            <span class="row-meta">${it.meta}</span>
+          </div>
+          <div class="row-right">
+            <div class="row-val">${won(it.v27)}</div>
+            <div class="row-diff ${d > 0 ? 'diff-up' : 'diff-zero'}">${d === 0 ? '변동 없음' : `${signedWon(d)} (기존 ${won(it.v26)})`}</div>
+          </div>
+        </div>`;
+    }).join('');
+
+    lastCopy.ins =
+      `[2027 4대보험 비교] 월 세전 ${salaryMan}만원(비과세 ${nontaxMan}만원)\n` +
+      `• 2026년 합계: ${won(s26.sum)}\n• 2027년 합계: ${won(s27.sum)} (${signedWon(diff)}/월, 연 ${signedWon(diff * 12)})`;
+    syncChips('ins-salary');
+  }
+
+  // 3. 프리랜서
+  function calcFree() {
+    const amount = Math.max(0, Number(els.freeAmount.value) || 0) * 10000;
+    const tax26 = Math.floor(amount * 0.03) + Math.floor(Math.floor(amount * 0.03) * 0.1);
+    const tax27 = Math.floor(amount * 0.02) + Math.floor(Math.floor(amount * 0.02) * 0.1);
+    const net26 = amount - tax26;
+    const net27 = amount - tax27;
+    const diff = net27 - net26;
+
+    document.getElementById('free-hero').innerHTML = `+${fmt(diff)}<span class="unit">원</span>`;
+    document.getElementById('free-2026-net').textContent = won(net26);
+    document.getElementById('free-2027-net').textContent = won(net27);
+    document.getElementById('free-note').innerHTML =
+      `1년 매달 같은 금액이면 통장에 <strong>${won(diff * 12)}</strong>이 더 남아요. 다만 최종 세금은 그대로라 <strong>2028년 5월 종소세</strong>용으로 따로 떼어 두는 게 안전해요.`;
+
+    lastCopy.free =
+      `[2027 프리랜서 3.3%→2.2%] 월 ${els.freeAmount.value}만원 지급 기준\n` +
+      `• 기존(3.3%) 실수령: ${won(net26)}\n• 2027년(2.2%) 실수령: ${won(net27)} (+${won(diff)}/월, 연 +${won(diff * 12)})`;
+    syncChips('free-amount');
+  }
+
+  // 4. 실업급여
+  function calcUnemp() {
+    const daysTable = {
+      under50: { '0': 120, '1': 150, '3': 180, '5': 210, '10': 240 },
+      over50:  { '0': 120, '1': 180, '3': 210, '5': 240, '10': 270 },
+    };
+    const days = daysTable[unempAge][unempPeriod] || 150;
+    const monthly = Math.max(0, Number(els.unempMonthly.value) || 0) * 10000;
+    const rawDaily = (monthly / 30) * 0.6;
+    const floor27 = 68480; // 10,700 * 8 * 0.8
+    const cap27 = els.unempCapNew.checked ? 70568 : 68100;
+    const daily = Math.round(els.unempCapNew.checked
+      ? Math.max(floor27, Math.min(cap27, rawDaily))
+      : Math.max(floor27, Math.min(floor27, rawDaily)));
+    const total = daily * days;
+
+    document.getElementById('unemp-hero').innerHTML = `${fmt(total)}<span class="unit">원</span>`;
+    document.getElementById('unemp-daily').textContent = won(daily);
+    document.getElementById('unemp-days').textContent = `${days}일`;
+    document.getElementById('unemp-note').innerHTML = els.unempCapNew.checked
+      ? `30일 환산 약 <strong>${won(daily * 30)}</strong> · 상한 103% 연동안(약 70,568원) 반영 기준이에요.`
+      : `30일 환산 약 <strong>${won(daily * 30)}</strong> · 현행 시행령 상한(68,100원)보다 하한(68,480원)이 높아 하한액으로 계산했어요.`;
+
+    lastCopy.unemp =
+      `[2027 실업급여 추정] ${unempAge === 'under50' ? '50세 미만' : '50세 이상'} · 가입 ${unempPeriod === '0' ? '1년 미만' : unempPeriod + '년+'}\n` +
+      `• 1일 수급액: ${won(daily)} / 지급일수: ${days}일\n• 총 예상 수급액: ${won(total)} (월 30일 약 ${won(daily * 30)})`;
+  }
+
+  // 5. 대출이자
+  function calcLoan() {
+    const P = Math.max(0, Number(els.loanAmount.value) || 0) * 10000;
+    const annualRate = Math.max(0, Number(els.loanRate.value) || 0) / 100;
+    const n = Math.max(1, Math.round((Number(els.loanYears.value) || 1) * 12));
+    const r = annualRate / 12;
+
+    let firstMonth = 0, lastMonth = 0, totalInt = 0, totalPay = 0;
+    const labelEl = document.getElementById('loan-hero-label');
+    const noteEl = document.getElementById('loan-note');
+
+    if (loanMethod === 'equal-pmt') {
+      labelEl.textContent = '매달 내는 금액 (원금+이자 동일)';
+      if (r === 0) firstMonth = P / n;
+      else firstMonth = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      lastMonth = firstMonth;
+      totalPay = firstMonth * n;
+      totalInt = totalPay - P;
+      noteEl.textContent = `${Math.round(n / 12)}년(${n}개월) 동안 매달 똑같은 금액을 갚아요.`;
+    } else if (loanMethod === 'equal-prin') {
+      labelEl.textContent = '첫 달 내는 금액 (점점 줄어듦)';
+      const prin = P / n;
+      firstMonth = prin + P * r;
+      lastMonth = prin + prin * r;
+      totalInt = P * r * (n + 1) / 2;
+      totalPay = P + totalInt;
+      noteEl.innerHTML = `첫 달 <strong>${won(firstMonth)}</strong>에서 시작해 마지막 달 <strong>${won(lastMonth)}</strong>까지 매달 줄어요.`;
+    } else {
+      labelEl.textContent = '매달 내는 이자 (만기에 원금 상환)';
+      firstMonth = P * r;
+      totalInt = firstMonth * n;
+      totalPay = P + totalInt;
+      noteEl.innerHTML = `매달 이자 <strong>${won(firstMonth)}</strong>만 내다가 만기에 원금 <strong>${won(P)}</strong>을 한 번에 갚아요.`;
+    }
+
+    document.getElementById('loan-hero').innerHTML = `${fmt(firstMonth)}<span class="unit">원</span>`;
+    document.getElementById('loan-interest').textContent = won(totalInt);
+    document.getElementById('loan-total').textContent = won(totalPay);
+
+    const mLabel = { 'equal-pmt': '원리금균등', 'equal-prin': '원금균등', 'bullet': '만기일시' }[loanMethod];
+    lastCopy.loan =
+      `[대출이자 계산] 원금 ${els.loanAmount.value}만원 · 연 ${els.loanRate.value}% · ${els.loanYears.value}년 (${mLabel})\n` +
+      `• 월 납입(${loanMethod === 'equal-prin' ? '첫 달' : '평균'}): ${won(firstMonth)}\n• 총 이자: ${won(totalInt)} / 총 상환: ${won(totalPay)}`;
+    syncChips('loan-amount');
+  }
+
+  // 6. 근로장려금
+  function eitcAmount(incMan, type, year) {
+    const cfg = {
+      2026: { single: [400, 900, 2200, 165], one: [700, 1400, 3200, 285], dual: [800, 1700, 4400, 330] },
+      2027: { single: [400, 900, 2600, 180], one: [700, 1400, 3700, 310], dual: [800, 1800, 5200, 360] }
+    }[year][type];
+    const [upEnd, flatEnd, maxEnd, maxMan] = cfg;
+    if (incMan <= 0 || incMan >= maxEnd) return 0;
+    if (incMan < upEnd) return Math.round((incMan / upEnd) * maxMan * 10000);
+    if (incMan <= flatEnd) return maxMan * 10000;
+    return Math.max(0, Math.round(((maxEnd - incMan) / (maxEnd - flatEnd)) * maxMan * 10000));
+  }
+  function calcEitc() {
+    const incMan = Math.max(0, Number(els.eitcIncome.value) || 0);
+    const half = els.eitcAssetHalf.checked;
+    const label = { single: '단독가구', one: '홑벌이가구', dual: '맞벌이가구' }[eitcType];
+    const a26 = Math.round(eitcAmount(incMan, eitcType, 2026) * (half ? 0.5 : 1));
+    const a27 = Math.round(eitcAmount(incMan, eitcType, 2027) * (half ? 0.5 : 1));
+    const diff = a27 - a26;
+
+    const hero = document.getElementById('eitc-hero');
+    hero.innerHTML = `${fmt(a27)}<span class="unit">원</span>`;
+    hero.className = `hero-value ${a27 > 0 ? 'good' : 'neutral'}`;
+    document.getElementById('eitc-2026').textContent = a26 > 0 ? won(a26) : '대상 아님';
+    document.getElementById('eitc-diff').textContent = diff > 0 ? `+${won(diff)}` : (diff === 0 ? '변동 없음' : won(diff));
+    document.getElementById('eitc-note').innerHTML = a27 === 0
+      ? `${label} 기준 소득 문턱을 넘거나 0원이에요.`
+      : (a26 === 0
+        ? `2026년엔 대상이 아니었지만, <strong>2027년 문턱이 올라 새로 약 ${won(a27)}</strong>을 받을 수 있어요.`
+        : `${label} · 연 총소득 ${fmt(incMan)}만 원 기준. 2026년보다 <strong>+${won(diff)}</strong> 늘어요.`);
+    lastCopy.eitc =
+      `[2027 근로장려금] ${label} · 총소득 ${fmt(incMan)}만원\n• 2026년: ${won(a26)}\n• 2027년: ${won(a27)} (${signedWon(diff)})`;
+    syncChips('eitc-income');
+  }
+
+  // 7. 퇴직금
+  function calcSev() {
+    const sVal = els.sevStart.value, eVal = els.sevEnd.value;
+    const monthly = Math.max(0, Number(els.sevMonthly.value) || 0) * 10000;
+    const bonusYear = Math.max(0, Number(els.sevBonus.value) || 0) * 10000;
+    const sDate = sVal ? new Date(sVal + 'T00:00:00') : null;
+    const eDate = eVal ? new Date(eVal + 'T00:00:00') : null;
+    const days = (sDate && eDate && eDate > sDate) ? Math.round((eDate - sDate) / 86400000) : 0;
+    const daily = days > 0 ? (monthly * 3 + bonusYear * 3 / 12) / 92 : 0;
+    const eligible = days >= 365;
+    const sev = eligible ? Math.round(daily * 30 * (days / 365)) : 0;
+
+    const hero = document.getElementById('sev-hero');
+    hero.innerHTML = `${fmt(sev)}<span class="unit">원</span>`;
+    hero.className = `hero-value ${eligible ? 'good' : 'neutral'}`;
+    document.getElementById('sev-days').textContent = `${fmt(days)}일`;
+    document.getElementById('sev-daily').textContent = won(daily);
+    document.getElementById('sev-note').innerHTML = days <= 0
+      ? '퇴직일을 입사일보다 뒤로 선택해 주세요.'
+      : (!eligible
+        ? `재직기간이 <strong>${days}일</strong>이라 법정 기준(365일 이상)에 ${365 - days}일 모자라요.`
+        : `약 <strong>${(days / 365).toFixed(2)}년</strong> 근무 기준 세전 추정액이에요. (직전 3개월 평균 92일 기준)`);
+    lastCopy.sev =
+      `[예상 퇴직금] ${sVal} ~ ${eVal} (${days}일)\n• 월평균 ${els.sevMonthly.value}만원 / 상여·연차 ${els.sevBonus.value}만원\n• 예상 퇴직금(세전): ${eligible ? won(sev) : '1년 미만'}`;
+    syncChips('sev-monthly');
+  }
+
+  // 8. 최저임금
+  function calcWage() {
+    const h = Math.max(0, Number(els.wageHours.value) || 0);
+    const d = Math.max(0, Math.min(7, Number(els.wageDays.value) || 0));
+    const weekHours = h * d;
+    const eligibleWeekly = weekHours >= 15;
+    const includeWeekly = els.wageWeekly.checked && eligibleWeekly;
+    const juhuHours = includeWeekly ? Math.min(8, (weekHours / 40) * 8) : 0;
+    const monthHours = (weekHours + juhuHours) * (365 / 7 / 12);
+    const displayHours = (h === 8 && d === 5 && includeWeekly) ? 209 : Math.round(monthHours * 10) / 10;
+    const m26 = Math.round(displayHours * 10320);
+    const m27 = Math.round(displayHours * 10700);
+    const diff = m27 - m26;
+
+    document.getElementById('wage-hero').innerHTML = `${fmt(m27)}<span class="unit">원</span>`;
+    document.getElementById('wage-2026-month').textContent = won(m26);
+    document.getElementById('wage-2027-month').textContent = won(m27);
+    document.getElementById('wage-detail-note').innerHTML = eligibleWeekly
+      ? `주 <strong>${weekHours}시간</strong> → 월 환산 <strong>${displayHours}시간</strong> (${includeWeekly ? '주휴 포함' : '주휴 제외'}). 한 달 <strong>${signedWon(diff)}</strong> 늘어요.`
+      : `주 15시간 미만이라 주휴수당이 없어요. 한 달 <strong>${signedWon(diff)}</strong> 늘어요.`;
+    lastCopy.wage = `[2027 최저임금] 하루 ${h}h · 주 ${d}일 → 2027년 ${won(m27)}/월 (${signedWon(diff)})`;
+    syncChips('wage-hours');
+    syncChips('wage-days');
+  }
+
+  // 9. 월세 세액공제
+  function calcRent() {
+    const monthly = Math.max(0, Number(els.rentMonthly.value) || 0) * 10000;
+    const gross = Math.max(0, Number(els.rentGross.value) || 0) * 10000;
+    const isYouth = els.rentYouth.checked;
+    const yearlyRent = monthly * 12;
+    const hero = document.getElementById('rent-hero');
+    const note = document.getElementById('rent-note');
+
+    if (gross > 80000000) {
+      hero.innerHTML = `0<span class="unit">원</span>`;
+      hero.className = 'hero-value neutral';
+      document.getElementById('rent-2026').textContent = '대상 아님';
+      document.getElementById('rent-2027').textContent = '대상 아님';
+      note.textContent = '연 총급여 8,000만 원 초과자는 월세 세액공제 대상이 아니에요.';
+      lastCopy.rent = `[2027 월세 공제] 총급여 8,000만원 초과로 대상 아님`;
+      syncChips('rent-monthly'); syncChips('rent-gross');
+      return;
+    }
+
+    const r26 = gross <= 55000000 ? 0.17 : 0.15;
+    const r27 = (gross <= 55000000 || isYouth) ? 0.17 : 0.15;
+    const c26 = Math.round(Math.min(yearlyRent, 10000000) * r26);
+    const c27 = Math.round(Math.min(yearlyRent, 14000000) * r27);
+    const diff = c27 - c26;
+
+    hero.innerHTML = `${signedWon(diff).replace('원', '')}<span class="unit">원</span>`;
+    hero.className = `hero-value ${diff > 0 ? 'good' : 'neutral'}`;
+    document.getElementById('rent-2026').textContent = won(c26);
+    document.getElementById('rent-2027').textContent = won(c27);
+    note.innerHTML = diff > 0
+      ? `공제율 <strong>${Math.round(r26 * 100)}% → ${Math.round(r27 * 100)}%</strong> · 지방소득세 포함 실효 절세 <strong>${won(Math.round(c26 * 1.1))} → ${won(Math.round(c27 * 1.1))}</strong>.`
+      : `연 월세 ${won(yearlyRent)}라 기존 한도(1,000만 원) 안에서 변동이 없어요.`;
+    lastCopy.rent = `[2027 월세 공제] 월세 ${els.rentMonthly.value}만 · 총급여 ${els.rentGross.value}만 → ${won(c26)} → ${won(c27)}`;
+    syncChips('rent-monthly'); syncChips('rent-gross');
+  }
+
+  function recalcAll() {
+    calcSal(); calcIns(); calcFree(); calcUnemp(); calcLoan(); calcEitc(); calcSev(); calcWage(); calcRent();
+  }
+
+  keyMap.forEach(([k, el, prop]) => {
+    const evt = (prop === 'checked' || el.type === 'date') ? 'change' : 'input';
+    el.addEventListener(evt, () => {
+      save(k, prop === 'checked' ? el.checked : el.value);
+      recalcAll();
+    });
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    const key = btn.dataset.copy;
+    const box = document.createElement('div');
+    box.className = 'copy-box';
+    btn.closest('.card').appendChild(box);
+    btn.textContent = '결과 복사하기';
+    btn.addEventListener('click', async () => {
+      const text = lastCopy[key] || '';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          toast('결과를 복사했어요');
+          return;
+        }
+      } catch {}
+      const open = box.classList.toggle('open');
+      box.textContent = text + '\n(길게 눌러 복사할 수 있어요)';
+      btn.textContent = open ? '요약 닫기' : '결과 복사하기';
+      if (open) toast('텍스트를 길게 눌러 복사하세요');
+    });
+  });
+
+  // 0. 캘린더 가계부 (키별 저장: ledger_e_{id})
+  const today = new Date();
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const ymd = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+  let calYear = today.getFullYear();
+  let calMonth = today.getMonth();
+  let selDate = ymd(today.getFullYear(), today.getMonth(), today.getDate());
+  let lgKind = 'exp';
+
+  function loadLedgerEntries() {
+    const out = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith('ledger_e_')) continue;
+        const raw = localStorage.getItem(k);
+        if (!raw) continue;
+        const obj = JSON.parse(raw);
+        if (obj && obj.date && obj.amt > 0) out.push({ key: k, ...obj });
+      }
+    } catch {}
+    return out.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  }
+
+  function compactWon(n) {
+    if (n >= 10000) return `${Math.round(n / 1000) / 10}만`;
+    if (n >= 1000) return `${Math.round(n / 100) / 10}천`;
+    return String(n);
+  }
+
+  function renderLedger() {
+    const entries = loadLedgerEntries();
+    const prefix = `${calYear}-${pad2(calMonth + 1)}-`;
+    document.getElementById('cal-month-label').textContent = `${calYear}년 ${calMonth + 1}월`;
+
+    let mInc = 0, mExp = 0;
+    const byDay = {};
+    entries.forEach(e => {
+      if (e.date.startsWith(prefix)) {
+        if (e.kind === 'inc') mInc += e.amt;
+        else mExp += e.amt;
+      }
+      if (!byDay[e.date]) byDay[e.date] = { inc: 0, exp: 0, items: [] };
+      if (e.kind === 'inc') byDay[e.date].inc += e.amt;
+      else byDay[e.date].exp += e.amt;
+      byDay[e.date].items.push(e);
+    });
+
+    document.getElementById('lg-inc').textContent = won(mInc);
+    document.getElementById('lg-exp').textContent = won(mExp);
+    const net = mInc - mExp;
+    const netEl = document.getElementById('lg-net');
+    netEl.textContent = `${net > 0 ? '+' : ''}${fmt(net)}원`;
+    netEl.style.color = net > 0 ? 'var(--green)' : (net < 0 ? 'var(--red)' : 'var(--text)');
+
+    const firstDay = new Date(calYear, calMonth, 1).getDay();
+    const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+    const todayStr = ymd(today.getFullYear(), today.getMonth(), today.getDate());
+    const cells = [];
+    for (let i = 0; i < firstDay; i++) cells.push('<div class="cal-day empty"></div>');
+    for (let d = 1; d <= lastDate; d++) {
+      const ds = ymd(calYear, calMonth, d);
+      const info = byDay[ds];
+      const cls = ['cal-day'];
+      if (ds === todayStr) cls.push('today');
+      if (ds === selDate) cls.push('selected');
+      const incHtml = info && info.inc > 0 ? `<span class="cal-amt inc">+${compactWon(info.inc)}</span>` : '';
+      const expHtml = info && info.exp > 0 ? `<span class="cal-amt exp">-${compactWon(info.exp)}</span>` : '';
+      cells.push(`<button type="button" class="${cls.join(' ')}" data-date="${ds}"><span class="cal-num">${d}</span>${incHtml}${expHtml}</button>`);
+    }
+    const grid = document.getElementById('cal-grid');
+    grid.innerHTML = cells.join('');
+
+    const [, sm, sd] = selDate.split('-');
+    document.getElementById('lg-selected-title').textContent = `${Number(sm)}월 ${Number(sd)}일 기록`;
+    const dayItems = (byDay[selDate] && byDay[selDate].items) || [];
+    const listEl = document.getElementById('lg-day-list');
+    if (dayItems.length === 0) {
+      listEl.innerHTML = '<div class="row"><div class="row-left"><span class="row-meta">아직 기록이 없어요. 위에서 바로 추가해 보세요.</span></div></div>';
+    } else {
+      listEl.innerHTML = dayItems.map(it => `
+        <div class="row">
+          <div class="row-left">
+            <span class="row-name">${(it.memo || (it.kind === 'inc' ? '수입' : '지출')).replace(/[<>&"]/g, '')}</span>
+            <span class="row-meta">${it.kind === 'inc' ? '수입' : '지출'}</span>
+          </div>
+          <div class="row-right" style="display:flex;align-items:center;gap:8px">
+            <span class="row-val" style="color:${it.kind === 'inc' ? 'var(--green)' : 'var(--red)'}">${it.kind === 'inc' ? '+' : '-'}${won(it.amt)}</span>
+            <button type="button" class="ledger-del" data-del="${it.key}">삭제</button>
+          </div>
+        </div>`).join('');
+    }
+  }
+
+  document.getElementById('cal-prev').addEventListener('click', () => {
+    calMonth -= 1;
+    if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+    renderLedger();
+  });
+  document.getElementById('cal-next').addEventListener('click', () => {
+    calMonth += 1;
+    if (calMonth > 11) { calMonth = 0; calYear += 1; }
+    renderLedger();
+  });
+  document.getElementById('cal-grid').addEventListener('click', (e) => {
+    const btn = e.target.closest('.cal-day[data-date]');
+    if (!btn) return;
+    selDate = btn.dataset.date;
+    renderLedger();
+  });
+  bindSeg('lg-kind', () => lgKind, v => { lgKind = v; }, 'lg_kind_dummy', () => {});
+  document.getElementById('lg-memo-chips').addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip[data-memo]');
+    if (!btn) return;
+    document.getElementById('lg-memo').value = btn.dataset.memo;
+    if (btn.dataset.memo === '월급') {
+      lgKind = 'inc';
+      document.querySelectorAll('#lg-kind .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === 'inc'));
+    }
+  });
+  document.getElementById('lg-add').addEventListener('click', () => {
+    const amt = Math.round(Number(document.getElementById('lg-amt').value) || 0);
+    const memo = document.getElementById('lg-memo').value.trim();
+    if (amt <= 0) { toast('금액을 입력해 주세요'); return; }
+    const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const payload = { date: selDate, kind: lgKind, amt, memo: memo || (lgKind === 'inc' ? '수입' : '지출'), ts: Date.now() };
+    save(`ledger_e_${id}`, JSON.stringify(payload));
+    document.getElementById('lg-amt').value = '';
+    document.getElementById('lg-memo').value = '';
+    toast('기록했어요');
+    renderLedger();
+  });
+  document.getElementById('lg-day-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-del]');
+    if (!btn) return;
+    try { localStorage.removeItem(btn.dataset.del); } catch {}
+    toast('삭제했어요');
+    renderLedger();
+  });
+
+  recalcAll();
+  renderLedger();
+})();
+</script>
+</body>
+</html>
