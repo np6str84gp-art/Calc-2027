@@ -599,13 +599,53 @@
     transition: opacity 160ms ease-out, transform 160ms ease-out;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--card);
+    border-radius: 999px;
+    padding: 3px;
+    flex: 0 0 auto;
+  }
+  .lang-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 40px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .lang-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>2027 내 돈 계산기</h1>
-    <p class="sub">2026년 12월 21일 기준 · 캘린더 가계부 + 9가지 돈·세금 계산기</p>
+    <div class="head-row">
+      <div>
+        <h1 id="site-title">2027 내 돈 계산기</h1>
+        <p class="sub" id="site-sub">2026년 12월 21일 기준 · 캘린더 가계부 + 9가지 돈·세금 계산기</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
   </header>
 
   <div class="tabs" role="tablist" aria-label="계산기 항목">
@@ -1952,6 +1992,98 @@
 
   recalcAll();
   renderLedger();
+
+  // KO / EN Language Toggle
+  const I18N = {
+    ko: {
+      title: '2027 내 돈 계산기',
+      sub: '2026년 12월 21일 기준 · 캘린더 가계부 + 9가지 돈·세금 계산기',
+      footer: '본 계산기의 결과는 2026년 12월 21일 기준 참고용이며, 공포 전 항목은 최종 관보에 따라 달라질 수 있습니다. 모든 입력·가계부 기록은 내 기기(브라우저)에만 저장됩니다.',
+      tabs: {
+        ledger: '캘린더 가계부', sal: '연봉 실수령', ins: '4대보험', free: '프리랜서',
+        unemp: '실업급여', loan: '대출이자', eitc: '근로장려금', sev: '퇴직금', wage: '최저임금', rent: '월세 공제'
+      },
+      week: ['일', '월', '화', '수', '목', '금', '토'],
+      lgInc: '이번 달 수입', lgExp: '이번 달 지출', lgNet: '잔액',
+      kindExp: '지출', kindInc: '수입',
+      memoChips: ['식비', '카페', '교통', '생활', '월급'],
+      lgAdd: '기록 추가',
+      amtLabel: '금액', memoLabel: '메모',
+      amtPlaceholder: '예: 15000', memoPlaceholder: '예: 점심, 커피, 알바비'
+    },
+    en: {
+      title: '2027 Money & Tax Hub',
+      sub: 'Updated Dec 21, 2026 · Calendar Ledger + 9 Korea Tax & Finance Calculators',
+      footer: 'Figures are estimates based on Korea 2027 rules (as of Dec 21, 2026). All entries and ledger data stay privately in your browser.',
+      tabs: {
+        ledger: 'Calendar Ledger', sal: 'Net Salary', ins: 'Social Ins.', free: 'Freelance 2.2%',
+        unemp: 'Unemployment', loan: 'Loan Calc', eitc: 'EITC Credit', sev: 'Severance', wage: 'Min. Wage', rent: 'Rent Credit'
+      },
+      week: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      lgInc: 'Income', lgExp: 'Expense', lgNet: 'Balance',
+      kindExp: 'Expense', kindInc: 'Income',
+      memoChips: ['Food', 'Coffee', 'Transit', 'Living', 'Salary'],
+      lgAdd: 'Add Entry',
+      amtLabel: 'Amount', memoLabel: 'Note',
+      amtPlaceholder: 'e.g. 15000', memoPlaceholder: 'e.g. Lunch, Coffee, Pay'
+    }
+  };
+
+  function applyLang(lang) {
+    const t = I18N[lang] || I18N.ko;
+    document.documentElement.lang = lang;
+    document.getElementById('site-title').textContent = t.title;
+    document.getElementById('site-sub').textContent = t.sub;
+    const footerEl = document.querySelector('footer');
+    if (footerEl) footerEl.textContent = t.footer;
+
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+      const k = btn.dataset.tab;
+      if (t.tabs[k]) btn.textContent = t.tabs[k];
+    });
+    const weekSpans = document.querySelectorAll('.cal-week span');
+    weekSpans.forEach((sp, i) => { if (t.week[i]) sp.textContent = t.week[i]; });
+
+    const sumKeys = document.querySelectorAll('.ledger-sum .k');
+    if (sumKeys.length === 3) {
+      sumKeys[0].textContent = t.lgInc;
+      sumKeys[1].textContent = t.lgExp;
+      sumKeys[2].textContent = t.lgNet;
+    }
+    const kindBtns = document.querySelectorAll('#lg-kind .seg-btn');
+    if (kindBtns.length === 2) {
+      kindBtns[0].textContent = t.kindExp;
+      kindBtns[1].textContent = t.kindInc;
+    }
+    const memoChips = document.querySelectorAll('#lg-memo-chips .chip');
+    memoChips.forEach((c, i) => {
+      if (t.memoChips[i]) {
+        c.textContent = t.memoChips[i];
+        c.dataset.memo = t.memoChips[i];
+      }
+    });
+    document.getElementById('lg-add').textContent = t.lgAdd;
+    const amtLbl = document.querySelector('label[for="lg-amt"]');
+    if (amtLbl) amtLbl.textContent = t.amtLabel;
+    const memoLbl = document.querySelector('label[for="lg-memo"]');
+    if (memoLbl) memoLbl.textContent = t.memoLabel;
+    document.getElementById('lg-amt').placeholder = t.amtPlaceholder;
+    document.getElementById('lg-memo').placeholder = t.memoPlaceholder;
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+  }
+
+  let curLang = load('site_lang') || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curLang = btn.dataset.lang;
+      save('site_lang', curLang);
+      applyLang(curLang);
+    });
+  });
+  applyLang(curLang);
 })();
 </script>
 </body>
