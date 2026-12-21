@@ -4,11 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>2027 내 돈 계산기 · 캘린더 가계부 + 4대보험·실수령·실업급여</title>
-<meta name="description" content="2027년 최저임금 10,700원, 국민연금 5.0%, 프리랜서 2.2%, 실업급여 하한액 68,480원, 근로장려금, 월세 세액공제, 연봉 실수령, 대출이자, 퇴직금, 캘린더 가계부까지 한곳에서 계산하세요.">
+<meta name="description" content="2027년 최저임금 10,700원, 국민연금 5.0%, 프리랜서 2.2%, 실업급여 하한액 68,480원, 근로장려금, 월세 세액공제, 연봉 실수령, 대출이자, 퇴직금, 캘린더 가계부까지 한곳에서 계산하세요. 한국어·English·日本語·中文·Español·Tiếng Việt 6개 언어 지원.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2027 내 돈 계산기 · 가계부 + 9종 금융 계산">
-<meta property="og:description" content="2027년 바뀌는 4대보험·최저임금·실업급여·월세 공제·프리랜서 2.2% 비교와 캘린더 가계부를 무료로 바로 써 보세요.">
+<meta property="og:description" content="2027년 바뀌는 4대보험·최저임금·실업급여·월세 공제·프리랜서 2.2% 비교와 캘린더 가계부를 무료로 바로 써 보세요. 한국어·English·日本語·中文·Español·Tiếng Việt 6개 언어 지원.">
 <meta name="theme-color" content="#111214">
+<link rel="canonical" href="https://np6str84gp-art.github.io/Calc-2027/">
+<meta name="keywords" content="2027 최저임금 계산기, 2027 최저임금 10700, 2027 국민연금 5.0%, 2027 프리랜서 2.2%, 원천징수 2.2%, 2027 실업급여 68480, 연봉 실수령액 계산기, 2027 근로장려금, 월세 세액공제, 퇴직금 계산기, 대출이자 계산기, 4대보험 계산기, 캘린더 가계부, 2027 salary calculator Korea, Korea minimum wage 2027, Korean income tax calculator, 韓国 2027 手取り 計算, 韩国 2027 税后工资 计算, calculadora salario Corea 2027, máy tính lương Hàn Quốc 2027">
+<meta name="robots" content="index,follow">
+<meta property="og:url" content="https://np6str84gp-art.github.io/Calc-2027/">
+<meta property="og:site_name" content="2027 내 돈 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 내 돈 계산기 · 가계부 + 9종 금융 계산">
+<meta name="twitter:description" content="2027년 바뀌는 4대보험·최저임금·실업급여·월세 공제·프리랜서 2.2% 비교와 캘린더 가계부. 한국어·English·日本語·中文·Español·Tiếng Việt 지원.">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
@@ -730,44 +745,44 @@
   <!-- 1. 연봉 실수령액 -->
   <section class="panel active" id="panel-sal" role="tabpanel">
     <div class="card">
-      <h2 class="card-title">연봉 입력</h2>
+      <h2 class="card-title" data-i18n="sal.01">연봉 입력</h2>
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="sal-annual">세전 연봉</label>
-          <span class="field-hint">식대 비과세 월 20만 포함 가정</span>
+          <label class="field-label" for="sal-annual" data-i18n="sal.02">세전 연봉</label>
+          <span class="field-hint" data-i18n="sal.03">식대 비과세 월 20만 포함 가정</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="sal-annual" inputmode="numeric" min="1200" max="20000" step="100" value="3600">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="sal.04">만원</span>
         </div>
         <div class="chips" data-target="sal-annual">
-          <button type="button" class="chip" data-val="2800">2,800만</button>
-          <button type="button" class="chip" data-val="3600">3,600만</button>
-          <button type="button" class="chip" data-val="4500">4,500만</button>
-          <button type="button" class="chip" data-val="6000">6,000만</button>
-          <button type="button" class="chip" data-val="8000">8,000만</button>
+          <button type="button" class="chip" data-val="2800" data-i18n="sal.05">2,800만</button>
+          <button type="button" class="chip" data-val="3600" data-i18n="sal.06">3,600만</button>
+          <button type="button" class="chip" data-val="4500" data-i18n="sal.07">4,500만</button>
+          <button type="button" class="chip" data-val="6000" data-i18n="sal.08">6,000만</button>
+          <button type="button" class="chip" data-val="8000" data-i18n="sal.09">8,000만</button>
         </div>
       </div>
 
       <label class="toggle-row" for="sal-ei-new">
         <span>
-          <span class="toggle-text">2027년 고용보험 1.0% 개정안 포함</span>
-          <span class="toggle-desc">공포 전 정부안 · 꺼두면 0.9% 유지</span>
+          <span class="toggle-text" data-i18n="sal.10">2027년 고용보험 1.0% 개정안 포함</span>
+          <span class="toggle-desc" data-i18n="sal.11">공포 전 정부안 · 꺼두면 0.9% 유지</span>
         </span>
         <input type="checkbox" class="switch" id="sal-ei-new" checked>
       </label>
     </div>
 
     <div class="card">
-      <p class="hero-label">2027년 예상 월 실수령액 (본인 1인 기준)</p>
+      <p class="hero-label" data-i18n="sal.12">2027년 예상 월 실수령액 (본인 1인 기준)</p>
       <p class="hero-value neutral" id="sal-hero">0<span class="unit">원</span></p>
       <div class="hero-compare">
         <div class="compare-box">
-          <div class="k">2026년 월 실수령</div>
+          <div class="k" data-i18n="sal.13">2026년 월 실수령</div>
           <div class="v" id="sal-2026">0원</div>
         </div>
         <div class="compare-box">
-          <div class="k">매달 변화</div>
+          <div class="k" data-i18n="sal.14">매달 변화</div>
           <div class="v" id="sal-diff">0원</div>
         </div>
       </div>
@@ -778,9 +793,9 @@
     </div>
 
     <div class="card span-all">
-      <h2 class="card-title">월 공제 내역 (2027년 기준)</h2>
+      <h2 class="card-title" data-i18n="sal.15">월 공제 내역 (2027년 기준)</h2>
       <div class="rows" id="sal-rows"></div>
-      <div class="note">
+      <div class="note" data-i18n="sal.16">
         2026.02.27 개정 근로소득 간이세액표(1인 본인, 원천징수 100%) + 식대 비과세 월 20만 원 기준 추정치예요. 부양가족·자녀가 있으면 소득세가 더 줄어들어요.
       </div>
     </div>
@@ -789,55 +804,55 @@
   <!-- 2. 4대보험 -->
   <section class="panel" id="panel-ins" role="tabpanel">
     <div class="card">
-      <h2 class="card-title">월급 입력</h2>
+      <h2 class="card-title" data-i18n="ins.01">월급 입력</h2>
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="ins-salary">월 세전 급여</label>
-          <span class="field-hint">만원 단위</span>
+          <label class="field-label" for="ins-salary" data-i18n="ins.02">월 세전 급여</label>
+          <span class="field-hint" data-i18n="ins.03">만원 단위</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="ins-salary" inputmode="decimal" min="0" max="5000" step="10" value="300">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="ins.04">만원</span>
         </div>
         <div class="chips" data-target="ins-salary">
-          <button type="button" class="chip" data-val="224">224만(최저)</button>
-          <button type="button" class="chip" data-val="250">250만</button>
-          <button type="button" class="chip" data-val="300">300만</button>
-          <button type="button" class="chip" data-val="400">400만</button>
-          <button type="button" class="chip" data-val="500">500만</button>
+          <button type="button" class="chip" data-val="224" data-i18n="ins.05">224만(최저)</button>
+          <button type="button" class="chip" data-val="250" data-i18n="ins.06">250만</button>
+          <button type="button" class="chip" data-val="300" data-i18n="ins.07">300만</button>
+          <button type="button" class="chip" data-val="400" data-i18n="ins.08">400만</button>
+          <button type="button" class="chip" data-val="500" data-i18n="ins.09">500만</button>
         </div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="ins-nontax">비과세 식대 등</label>
-          <span class="field-hint">건보·고용 제외</span>
+          <label class="field-label" for="ins-nontax" data-i18n="ins.10">비과세 식대 등</label>
+          <span class="field-hint" data-i18n="ins.11">건보·고용 제외</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="ins-nontax" inputmode="decimal" min="0" max="100" step="5" value="20">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="ins.12">만원</span>
         </div>
       </div>
 
       <label class="toggle-row" for="ins-ei-new">
         <span>
-          <span class="toggle-text">고용보험 2.0% 개정안 반영</span>
-          <span class="toggle-desc">공포 전 정부안 (근로자 0.9% → 1.0%)</span>
+          <span class="toggle-text" data-i18n="ins.13">고용보험 2.0% 개정안 반영</span>
+          <span class="toggle-desc" data-i18n="ins.14">공포 전 정부안 (근로자 0.9% → 1.0%)</span>
         </span>
         <input type="checkbox" class="switch" id="ins-ei-new">
       </label>
     </div>
 
     <div class="card">
-      <p class="hero-label">2027년 매달 더 내는 4대보험 (근로자 몫)</p>
+      <p class="hero-label" data-i18n="ins.15">2027년 매달 더 내는 4대보험 (근로자 몫)</p>
       <p class="hero-value up" id="ins-hero">+0<span class="unit">원</span></p>
       <div class="hero-compare">
         <div class="compare-box">
-          <div class="k">2026년 합계</div>
+          <div class="k" data-i18n="ins.16">2026년 합계</div>
           <div class="v" id="ins-2026-total">0원</div>
         </div>
         <div class="compare-box">
-          <div class="k">2027년 합계</div>
+          <div class="k" data-i18n="ins.17">2027년 합계</div>
           <div class="v" id="ins-2027-total">0원</div>
         </div>
       </div>
@@ -848,9 +863,9 @@
     </div>
 
     <div class="card span-all">
-      <h2 class="card-title">보험별 비교 (근로자 부담 기준)</h2>
+      <h2 class="card-title" data-i18n="ins.18">보험별 비교 (근로자 부담 기준)</h2>
       <div class="rows" id="ins-rows"></div>
-      <div class="note">
+      <div class="note" data-i18n="ins.19">
         국민연금 상한은 659만 원·하한은 41만 원 기준(2027년 6월까지). 실제 고지액은 절사 방식에 따라 10~20원 차이가 날 수 있어요.
       </div>
     </div>
@@ -859,38 +874,38 @@
   <!-- 3. 프리랜서 -->
   <section class="panel" id="panel-free" role="tabpanel">
     <div class="card">
-      <h2 class="card-title">정산 금액 입력</h2>
+      <h2 class="card-title" data-i18n="free.01">정산 금액 입력</h2>
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="free-amount">월 지급액 (세전)</label>
-          <span class="field-hint">부가세 제외</span>
+          <label class="field-label" for="free-amount" data-i18n="free.02">월 지급액 (세전)</label>
+          <span class="field-hint" data-i18n="free.03">부가세 제외</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="free-amount" inputmode="decimal" min="0" max="5000" step="10" value="300">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="free.04">만원</span>
         </div>
         <div class="chips" data-target="free-amount">
-          <button type="button" class="chip" data-val="100">100만</button>
-          <button type="button" class="chip" data-val="300">300만</button>
-          <button type="button" class="chip" data-val="500">500만</button>
-          <button type="button" class="chip" data-val="1000">1,000만</button>
+          <button type="button" class="chip" data-val="100" data-i18n="free.05">100만</button>
+          <button type="button" class="chip" data-val="300" data-i18n="free.06">300만</button>
+          <button type="button" class="chip" data-val="500" data-i18n="free.07">500만</button>
+          <button type="button" class="chip" data-val="1000" data-i18n="free.08">1,000만</button>
         </div>
       </div>
-      <div class="note" style="margin-top:4px">
+      <div class="note" style="margin-top:4px" data-i18n="free.09">
         일한 날이 아니라 <strong>돈 받는 날</strong> 기준이에요. 2026년 12월 작업 대금도 2027년 1월에 받으면 2.2%만 떼고 들어와요.
       </div>
     </div>
 
     <div class="card">
-      <p class="hero-label">매달 통장에 더 남는 금액 (3.3% → 2.2%)</p>
+      <p class="hero-label" data-i18n="free.10">매달 통장에 더 남는 금액 (3.3% → 2.2%)</p>
       <p class="hero-value neutral" id="free-hero">+0<span class="unit">원</span></p>
       <div class="hero-compare">
         <div class="compare-box">
-          <div class="k">기존 3.3% 실수령</div>
+          <div class="k" data-i18n="free.11">기존 3.3% 실수령</div>
           <div class="v" id="free-2026-net">0원</div>
         </div>
         <div class="compare-box">
-          <div class="k">2027년 2.2% 실수령</div>
+          <div class="k" data-i18n="free.12">2027년 2.2% 실수령</div>
           <div class="v" id="free-2027-net">0원</div>
         </div>
       </div>
@@ -901,8 +916,8 @@
     </div>
 
     <div class="card span-all">
-      <h2 class="card-title">꼭 확인하세요 <span class="tag pending">공포 전</span></h2>
-      <div class="note" style="margin-top:0">
+      <h2 class="card-title"><span data-i18n="free.13">꼭 확인하세요</span> <span class="tag pending" data-i18n="free.13b">공포 전</span></h2>
+      <div class="note" style="margin-top:0" data-i18n="free.14">
         <strong>세금 자체가 줄어드는 건 아니에요.</strong> 미리 떼는 돈만 줄어서 <strong>2028년 5월 종합소득세 신고</strong> 때 덜 낸 만큼 추가 납부하거나 환급이 줄어들어요. 의료보건·보험모집인·방문판매·음료품 배달은 3.3% 그대로예요.
       </div>
     </div>
@@ -911,63 +926,63 @@
   <!-- 4. 실업급여 -->
   <section class="panel" id="panel-unemp" role="tabpanel">
     <div class="card">
-      <h2 class="card-title">이직 조건 입력</h2>
+      <h2 class="card-title" data-i18n="unemp.01">이직 조건 입력</h2>
       <div class="field">
         <div class="field-head">
-          <span class="field-label">만 나이</span>
-          <span class="field-hint">소정급여일수 구분</span>
+          <span class="field-label" data-i18n="unemp.02">만 나이</span>
+          <span class="field-hint" data-i18n="unemp.03">소정급여일수 구분</span>
         </div>
         <div class="seg seg-2" id="unemp-age">
-          <button type="button" class="seg-btn active" data-val="under50">50세 미만</button>
-          <button type="button" class="seg-btn" data-val="over50">50세 이상 · 장애인</button>
+          <button type="button" class="seg-btn active" data-val="under50" data-i18n="unemp.04">50세 미만</button>
+          <button type="button" class="seg-btn" data-val="over50" data-i18n="unemp.05">50세 이상 · 장애인</button>
         </div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <span class="field-label">고용보험 가입기간</span>
+          <span class="field-label" data-i18n="unemp.06">고용보험 가입기간</span>
         </div>
         <div class="seg seg-4" id="unemp-period">
-          <button type="button" class="seg-btn" data-val="0">1년 미만</button>
-          <button type="button" class="seg-btn active" data-val="1">1~3년</button>
-          <button type="button" class="seg-btn" data-val="3">3~5년</button>
-          <button type="button" class="seg-btn" data-val="5">5~10년</button>
+          <button type="button" class="seg-btn" data-val="0" data-i18n="unemp.07">1년 미만</button>
+          <button type="button" class="seg-btn active" data-val="1" data-i18n="unemp.08">1~3년</button>
+          <button type="button" class="seg-btn" data-val="3" data-i18n="unemp.09">3~5년</button>
+          <button type="button" class="seg-btn" data-val="5" data-i18n="unemp.10">5~10년</button>
         </div>
         <div class="chips" style="margin-top:6px">
-          <button type="button" class="chip" id="unemp-10y">10년 이상</button>
+          <button type="button" class="chip" id="unemp-10y" data-i18n="unemp.11">10년 이상</button>
         </div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="unemp-monthly">퇴직 전 월평균 세전 급여</label>
-          <span class="field-hint">1일 8시간 기준</span>
+          <label class="field-label" for="unemp-monthly" data-i18n="unemp.12">퇴직 전 월평균 세전 급여</label>
+          <span class="field-hint" data-i18n="unemp.13">1일 8시간 기준</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="unemp-monthly" inputmode="numeric" min="0" max="1500" step="10" value="300">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="unemp.14">만원</span>
         </div>
       </div>
 
       <label class="toggle-row" for="unemp-cap-new">
         <span>
-          <span class="toggle-text">상한액 103% 연동안 반영</span>
-          <span class="toggle-desc">공포 전 시행령안 (1일 약 70,568원)</span>
+          <span class="toggle-text" data-i18n="unemp.15">상한액 103% 연동안 반영</span>
+          <span class="toggle-desc" data-i18n="unemp.16">공포 전 시행령안 (1일 약 70,568원)</span>
         </span>
         <input type="checkbox" class="switch" id="unemp-cap-new">
       </label>
     </div>
 
     <div class="card">
-      <p class="hero-label">2027년 이직 시 총 예상 실업급여</p>
+      <p class="hero-label" data-i18n="unemp.17">2027년 이직 시 총 예상 실업급여</p>
       <p class="hero-value good" id="unemp-hero">0<span class="unit">원</span></p>
       <div class="hero-compare">
         <div class="compare-box">
-          <div class="k">1일 수급액</div>
+          <div class="k" data-i18n="unemp.18">1일 수급액</div>
           <div class="v" id="unemp-daily">0원</div>
         </div>
         <div class="compare-box">
-          <div class="k">지급 일수</div>
+          <div class="k" data-i18n="unemp.19">지급 일수</div>
           <div class="v" id="unemp-days">0일</div>
         </div>
       </div>
@@ -978,8 +993,8 @@
     </div>
 
     <div class="card span-all">
-      <h2 class="card-title">2027년 상·하한 역전 주의 <span class="tag pending">개정안 공포 전</span></h2>
-      <div class="note" style="margin-top:0">
+      <h2 class="card-title"><span data-i18n="unemp.20">2027년 상·하한 역전 주의</span> <span class="tag pending" data-i18n="unemp.20b">개정안 공포 전</span></h2>
+      <div class="note" style="margin-top:0" data-i18n="unemp.21">
         2027년 최저임금(10,700원) 기준 하한액은 <strong>하루 68,480원</strong>(월 30일 약 205만 원)으로 확정됐어요. 현행 시행령 상한액(68,100원)보다 380원 높아 법상 하한액이 우선 적용되고, 정부 입법예고안(103% 연동·약 70,568원)이 공포되면 상한액이 올라가요.
       </div>
     </div>
@@ -988,62 +1003,62 @@
   <!-- 5. 대출이자 -->
   <section class="panel" id="panel-loan" role="tabpanel">
     <div class="card">
-      <h2 class="card-title">대출 조건 입력</h2>
+      <h2 class="card-title" data-i18n="loan.01">대출 조건 입력</h2>
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="loan-amount">대출 원금</label>
-          <span class="field-hint">만원 단위</span>
+          <label class="field-label" for="loan-amount" data-i18n="loan.02">대출 원금</label>
+          <span class="field-hint" data-i18n="loan.03">만원 단위</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="loan-amount" inputmode="numeric" min="100" max="300000" step="100" value="3000">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="loan.04">만원</span>
         </div>
         <div class="chips" data-target="loan-amount">
-          <button type="button" class="chip" data-val="1000">1,000만</button>
-          <button type="button" class="chip" data-val="3000">3,000만</button>
-          <button type="button" class="chip" data-val="5000">5,000만</button>
-          <button type="button" class="chip" data-val="10000">1억</button>
-          <button type="button" class="chip" data-val="30000">3억</button>
+          <button type="button" class="chip" data-val="1000" data-i18n="loan.05">1,000만</button>
+          <button type="button" class="chip" data-val="3000" data-i18n="loan.06">3,000만</button>
+          <button type="button" class="chip" data-val="5000" data-i18n="loan.07">5,000만</button>
+          <button type="button" class="chip" data-val="10000" data-i18n="loan.08">1억</button>
+          <button type="button" class="chip" data-val="30000" data-i18n="loan.09">3억</button>
         </div>
       </div>
 
       <div class="date-grid field">
         <div>
-          <div class="field-head"><label class="field-label" for="loan-rate">연 금리</label></div>
+          <div class="field-head"><label class="field-label" for="loan-rate" data-i18n="loan.10">연 금리</label></div>
           <div class="input-wrap">
             <input type="number" id="loan-rate" inputmode="decimal" min="0" max="25" step="0.1" value="4.5">
             <span class="input-unit">%</span>
           </div>
         </div>
         <div>
-          <div class="field-head"><label class="field-label" for="loan-years">대출 기간</label></div>
+          <div class="field-head"><label class="field-label" for="loan-years" data-i18n="loan.11">대출 기간</label></div>
           <div class="input-wrap">
             <input type="number" id="loan-years" inputmode="numeric" min="1" max="50" step="1" value="5">
-            <span class="input-unit">년</span>
+            <span class="input-unit" data-i18n="loan.12">년</span>
           </div>
         </div>
       </div>
 
       <div class="field">
-        <div class="field-head"><span class="field-label">상환 방식</span></div>
+        <div class="field-head"><span class="field-label" data-i18n="loan.13">상환 방식</span></div>
         <div class="seg" id="loan-method">
-          <button type="button" class="seg-btn active" data-val="equal-pmt">원리금균등</button>
-          <button type="button" class="seg-btn" data-val="equal-prin">원금균등</button>
-          <button type="button" class="seg-btn" data-val="bullet">만기일시</button>
+          <button type="button" class="seg-btn active" data-val="equal-pmt" data-i18n="loan.14">원리금균등</button>
+          <button type="button" class="seg-btn" data-val="equal-prin" data-i18n="loan.15">원금균등</button>
+          <button type="button" class="seg-btn" data-val="bullet" data-i18n="loan.16">만기일시</button>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <p class="hero-label" id="loan-hero-label">매달 내는 금액 (원금+이자)</p>
+      <p class="hero-label" id="loan-hero-label" data-i18n="loan.17">매달 내는 금액 (원금+이자)</p>
       <p class="hero-value neutral" id="loan-hero">0<span class="unit">원</span></p>
       <div class="hero-compare">
         <div class="compare-box">
-          <div class="k">총 이자</div>
+          <div class="k" data-i18n="loan.18">총 이자</div>
           <div class="v" id="loan-interest">0원</div>
         </div>
         <div class="compare-box">
-          <div class="k">총 상환액</div>
+          <div class="k" data-i18n="loan.19">총 상환액</div>
           <div class="v" id="loan-total">0원</div>
         </div>
       </div>
@@ -1057,56 +1072,56 @@
   <!-- 6. 근로장려금 -->
   <section class="panel" id="panel-eitc" role="tabpanel">
     <div class="card">
-      <h2 class="card-title">가구·소득 입력</h2>
+      <h2 class="card-title" data-i18n="eitc.01">가구·소득 입력</h2>
       <div class="field">
         <div class="field-head">
-          <span class="field-label">가구 유형</span>
-          <span class="field-hint">배우자 소득 300만 기준</span>
+          <span class="field-label" data-i18n="eitc.02">가구 유형</span>
+          <span class="field-hint" data-i18n="eitc.03">배우자 소득 300만 기준</span>
         </div>
         <div class="seg" id="eitc-type">
-          <button type="button" class="seg-btn active" data-val="single">단독</button>
-          <button type="button" class="seg-btn" data-val="one">홑벌이</button>
-          <button type="button" class="seg-btn" data-val="dual">맞벌이</button>
+          <button type="button" class="seg-btn active" data-val="single" data-i18n="eitc.04">단독</button>
+          <button type="button" class="seg-btn" data-val="one" data-i18n="eitc.05">홑벌이</button>
+          <button type="button" class="seg-btn" data-val="dual" data-i18n="eitc.06">맞벌이</button>
         </div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="eitc-income">부부 합산 연 총소득</label>
-          <span class="field-hint">만원 단위</span>
+          <label class="field-label" for="eitc-income" data-i18n="eitc.07">부부 합산 연 총소득</label>
+          <span class="field-hint" data-i18n="eitc.08">만원 단위</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="eitc-income" inputmode="numeric" min="0" max="7000" step="50" value="1800">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="eitc.09">만원</span>
         </div>
         <div class="chips" data-target="eitc-income">
-          <button type="button" class="chip" data-val="800">800만</button>
-          <button type="button" class="chip" data-val="1500">1,500만</button>
-          <button type="button" class="chip" data-val="2100">2,100만</button>
-          <button type="button" class="chip" data-val="3000">3,000만</button>
-          <button type="button" class="chip" data-val="4000">4,000만</button>
+          <button type="button" class="chip" data-val="800" data-i18n="eitc.10">800만</button>
+          <button type="button" class="chip" data-val="1500" data-i18n="eitc.11">1,500만</button>
+          <button type="button" class="chip" data-val="2100" data-i18n="eitc.12">2,100만</button>
+          <button type="button" class="chip" data-val="3000" data-i18n="eitc.13">3,000만</button>
+          <button type="button" class="chip" data-val="4000" data-i18n="eitc.14">4,000만</button>
         </div>
       </div>
 
       <label class="toggle-row" for="eitc-asset-half">
         <span>
-          <span class="toggle-text">재산 1.7억 ~ 2.4억 미만</span>
-          <span class="toggle-desc">켜면 산정액의 50%만 지급 (2.4억 이상 제외)</span>
+          <span class="toggle-text" data-i18n="eitc.15">재산 1.7억 ~ 2.4억 미만</span>
+          <span class="toggle-desc" data-i18n="eitc.16">켜면 산정액의 50%만 지급 (2.4억 이상 제외)</span>
         </span>
         <input type="checkbox" class="switch" id="eitc-asset-half">
       </label>
     </div>
 
     <div class="card">
-      <p class="hero-label">2027년 소득분 예상 근로장려금</p>
+      <p class="hero-label" data-i18n="eitc.17">2027년 소득분 예상 근로장려금</p>
       <p class="hero-value good" id="eitc-hero">0<span class="unit">원</span></p>
       <div class="hero-compare">
         <div class="compare-box">
-          <div class="k">2026년 기준</div>
+          <div class="k" data-i18n="eitc.18">2026년 기준</div>
           <div class="v" id="eitc-2026">0원</div>
         </div>
         <div class="compare-box">
-          <div class="k">2027년 대비 차이</div>
+          <div class="k" data-i18n="eitc.19">2027년 대비 차이</div>
           <div class="v" id="eitc-diff">0원</div>
         </div>
       </div>
@@ -1117,8 +1132,8 @@
     </div>
 
     <div class="card span-all">
-      <h2 class="card-title">2027년 바뀌는 기준 <span class="tag pending">공포 전</span></h2>
-      <div class="note" style="margin-top:0">
+      <h2 class="card-title"><span data-i18n="eitc.20">2027년 바뀌는 기준</span> <span class="tag pending" data-i18n="eitc.20b">공포 전</span></h2>
+      <div class="note" style="margin-top:0" data-i18n="eitc.21">
         단독 2,600만(최대 180만) · 홑벌이 3,700만(최대 310만) · 맞벌이 5,200만(최대 360만). <strong>개정 기준 첫 정기신청은 2028년 5월</strong>이고, 2027년 5월 신청분(2026년 소득)은 현행 기준이에요.
       </div>
     </div>
@@ -1127,57 +1142,57 @@
   <!-- 7. 퇴직금 -->
   <section class="panel" id="panel-sev" role="tabpanel">
     <div class="card">
-      <h2 class="card-title">근무 기간·급여 입력</h2>
+      <h2 class="card-title" data-i18n="sev.01">근무 기간·급여 입력</h2>
       <div class="date-grid field">
         <div>
-          <div class="field-head"><label class="field-label" for="sev-start">입사일</label></div>
+          <div class="field-head"><label class="field-label" for="sev-start" data-i18n="sev.02">입사일</label></div>
           <div class="input-wrap"><input type="date" id="sev-start" value="2025-01-02"></div>
         </div>
         <div>
-          <div class="field-head"><label class="field-label" for="sev-end">퇴직일</label></div>
+          <div class="field-head"><label class="field-label" for="sev-end" data-i18n="sev.03">퇴직일</label></div>
           <div class="input-wrap"><input type="date" id="sev-end" value="2027-01-04"></div>
         </div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="sev-monthly">최근 3개월 월평균 세전 급여</label>
-          <span class="field-hint">식대 등 포함</span>
+          <label class="field-label" for="sev-monthly" data-i18n="sev.04">최근 3개월 월평균 세전 급여</label>
+          <span class="field-hint" data-i18n="sev.05">식대 등 포함</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="sev-monthly" inputmode="decimal" min="0" max="5000" step="10" value="300">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="sev.06">만원</span>
         </div>
         <div class="chips" data-target="sev-monthly">
-          <button type="button" class="chip" data-val="224">224만</button>
-          <button type="button" class="chip" data-val="250">250만</button>
-          <button type="button" class="chip" data-val="300">300만</button>
-          <button type="button" class="chip" data-val="400">400만</button>
+          <button type="button" class="chip" data-val="224" data-i18n="sev.07">224만</button>
+          <button type="button" class="chip" data-val="250" data-i18n="sev.08">250만</button>
+          <button type="button" class="chip" data-val="300" data-i18n="sev.09">300만</button>
+          <button type="button" class="chip" data-val="400" data-i18n="sev.10">400만</button>
         </div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="sev-bonus">연간 상여금·연차수당 합계</label>
-          <span class="field-hint">없으면 0</span>
+          <label class="field-label" for="sev-bonus" data-i18n="sev.11">연간 상여금·연차수당 합계</label>
+          <span class="field-hint" data-i18n="sev.12">없으면 0</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="sev-bonus" inputmode="decimal" min="0" max="10000" step="10" value="0">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="sev.13">만원</span>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <p class="hero-label">예상 법정 퇴직금 (세전)</p>
+      <p class="hero-label" data-i18n="sev.14">예상 법정 퇴직금 (세전)</p>
       <p class="hero-value neutral" id="sev-hero">0<span class="unit">원</span></p>
       <div class="hero-compare">
         <div class="compare-box">
-          <div class="k">총 재직일수</div>
+          <div class="k" data-i18n="sev.15">총 재직일수</div>
           <div class="v" id="sev-days">0일</div>
         </div>
         <div class="compare-box">
-          <div class="k">1일 평균임금</div>
+          <div class="k" data-i18n="sev.16">1일 평균임금</div>
           <div class="v" id="sev-daily">0원</div>
         </div>
       </div>
@@ -1191,59 +1206,59 @@
   <!-- 8. 최저임금 -->
   <section class="panel" id="panel-wage" role="tabpanel">
     <div class="card">
-      <h2 class="card-title">근무 조건</h2>
+      <h2 class="card-title" data-i18n="wage.01">근무 조건</h2>
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="wage-hours">하루 근무시간</label>
-          <span class="field-hint">휴게시간 제외</span>
+          <label class="field-label" for="wage-hours" data-i18n="wage.02">하루 근무시간</label>
+          <span class="field-hint" data-i18n="wage.03">휴게시간 제외</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="wage-hours" inputmode="decimal" min="1" max="12" step="0.5" value="8">
-          <span class="input-unit">시간</span>
+          <span class="input-unit" data-i18n="wage.04">시간</span>
         </div>
         <div class="chips" data-target="wage-hours">
-          <button type="button" class="chip" data-val="4">4시간</button>
-          <button type="button" class="chip" data-val="5">5시간</button>
-          <button type="button" class="chip" data-val="6">6시간</button>
-          <button type="button" class="chip" data-val="8">8시간</button>
+          <button type="button" class="chip" data-val="4" data-i18n="wage.05">4시간</button>
+          <button type="button" class="chip" data-val="5" data-i18n="wage.06">5시간</button>
+          <button type="button" class="chip" data-val="6" data-i18n="wage.07">6시간</button>
+          <button type="button" class="chip" data-val="8" data-i18n="wage.08">8시간</button>
         </div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="wage-days">주 근무일수</label>
-          <span class="field-hint">주 15시간 이상 주휴</span>
+          <label class="field-label" for="wage-days" data-i18n="wage.09">주 근무일수</label>
+          <span class="field-hint" data-i18n="wage.10">주 15시간 이상 주휴</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="wage-days" inputmode="numeric" min="1" max="7" step="1" value="5">
-          <span class="input-unit">일</span>
+          <span class="input-unit" data-i18n="wage.11">일</span>
         </div>
         <div class="chips" data-target="wage-days">
-          <button type="button" class="chip" data-val="2">주 2일</button>
-          <button type="button" class="chip" data-val="3">주 3일</button>
-          <button type="button" class="chip" data-val="5">주 5일</button>
+          <button type="button" class="chip" data-val="2" data-i18n="wage.12">주 2일</button>
+          <button type="button" class="chip" data-val="3" data-i18n="wage.13">주 3일</button>
+          <button type="button" class="chip" data-val="5" data-i18n="wage.14">주 5일</button>
         </div>
       </div>
 
       <label class="toggle-row" for="wage-weekly">
         <span>
-          <span class="toggle-text">주휴수당 포함</span>
-          <span class="toggle-desc">주 15시간 이상 개근 시 자동 계산</span>
+          <span class="toggle-text" data-i18n="wage.15">주휴수당 포함</span>
+          <span class="toggle-desc" data-i18n="wage.16">주 15시간 이상 개근 시 자동 계산</span>
         </span>
         <input type="checkbox" class="switch" id="wage-weekly" checked>
       </label>
     </div>
 
     <div class="card">
-      <p class="hero-label">2027년 예상 월급 (세전, 시급 10,700원)</p>
+      <p class="hero-label" data-i18n="wage.17">2027년 예상 월급 (세전, 시급 10,700원)</p>
       <p class="hero-value good" id="wage-hero">0<span class="unit">원</span></p>
       <div class="hero-compare">
         <div class="compare-box">
-          <div class="k">2026년 (10,320원)</div>
+          <div class="k" data-i18n="wage.18">2026년 (10,320원)</div>
           <div class="v" id="wage-2026-month">0원</div>
         </div>
         <div class="compare-box">
-          <div class="k">2027년 (10,700원)</div>
+          <div class="k" data-i18n="wage.19">2027년 (10,700원)</div>
           <div class="v" id="wage-2027-month">0원</div>
         </div>
       </div>
@@ -1257,60 +1272,60 @@
   <!-- 9. 월세 세액공제 -->
   <section class="panel" id="panel-rent" role="tabpanel">
     <div class="card">
-      <h2 class="card-title">내 월세 조건</h2>
+      <h2 class="card-title" data-i18n="rent.01">내 월세 조건</h2>
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="rent-monthly">월세 금액</label>
-          <span class="field-hint">관리비 제외</span>
+          <label class="field-label" for="rent-monthly" data-i18n="rent.02">월세 금액</label>
+          <span class="field-hint" data-i18n="rent.03">관리비 제외</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="rent-monthly" inputmode="numeric" min="0" max="500" step="5" value="110">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="rent.04">만원</span>
         </div>
         <div class="chips" data-target="rent-monthly">
-          <button type="button" class="chip" data-val="60">60만</button>
-          <button type="button" class="chip" data-val="85">85만</button>
-          <button type="button" class="chip" data-val="110">110만</button>
-          <button type="button" class="chip" data-val="120">120만</button>
+          <button type="button" class="chip" data-val="60" data-i18n="rent.05">60만</button>
+          <button type="button" class="chip" data-val="85" data-i18n="rent.06">85만</button>
+          <button type="button" class="chip" data-val="110" data-i18n="rent.07">110만</button>
+          <button type="button" class="chip" data-val="120" data-i18n="rent.08">120만</button>
         </div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label class="field-label" for="rent-gross">연 총급여</label>
-          <span class="field-hint">8,000만원 이하 대상</span>
+          <label class="field-label" for="rent-gross" data-i18n="rent.09">연 총급여</label>
+          <span class="field-hint" data-i18n="rent.10">8,000만원 이하 대상</span>
         </div>
         <div class="input-wrap">
           <input type="number" id="rent-gross" inputmode="numeric" min="0" max="15000" step="100" value="6000">
-          <span class="input-unit">만원</span>
+          <span class="input-unit" data-i18n="rent.11">만원</span>
         </div>
         <div class="chips" data-target="rent-gross">
-          <button type="button" class="chip" data-val="3500">3,500만</button>
-          <button type="button" class="chip" data-val="5000">5,000만</button>
-          <button type="button" class="chip" data-val="6000">6,000만</button>
-          <button type="button" class="chip" data-val="7500">7,500만</button>
+          <button type="button" class="chip" data-val="3500" data-i18n="rent.12">3,500만</button>
+          <button type="button" class="chip" data-val="5000" data-i18n="rent.13">5,000만</button>
+          <button type="button" class="chip" data-val="6000" data-i18n="rent.14">6,000만</button>
+          <button type="button" class="chip" data-val="7500" data-i18n="rent.15">7,500만</button>
         </div>
       </div>
 
       <label class="toggle-row" for="rent-youth">
         <span>
-          <span class="toggle-text">청년 해당 (15~34세)</span>
-          <span class="toggle-desc">2027~2029년 지급분 소득 무관 17%</span>
+          <span class="toggle-text" data-i18n="rent.16">청년 해당 (15~34세)</span>
+          <span class="toggle-desc" data-i18n="rent.17">2027~2029년 지급분 소득 무관 17%</span>
         </span>
         <input type="checkbox" class="switch" id="rent-youth" checked>
       </label>
     </div>
 
     <div class="card">
-      <p class="hero-label">2027년 지급분부터 늘어나는 공제액</p>
+      <p class="hero-label" data-i18n="rent.18">2027년 지급분부터 늘어나는 공제액</p>
       <p class="hero-value good" id="rent-hero">+0<span class="unit">원</span></p>
       <div class="hero-compare">
         <div class="compare-box">
-          <div class="k">2026년 기준</div>
+          <div class="k" data-i18n="rent.19">2026년 기준</div>
           <div class="v" id="rent-2026">0원</div>
         </div>
         <div class="compare-box">
-          <div class="k">2027년 기준</div>
+          <div class="k" data-i18n="rent.20">2027년 기준</div>
           <div class="v" id="rent-2027">0원</div>
         </div>
       </div>
@@ -2006,7 +2021,180 @@
       memoChips: ['식비', '카페', '교통', '생활', '월급'],
       lgAdd: '기록 추가', copyBtn: '결과 복사하기',
       amtLabel: '금액', memoLabel: '메모',
-      amtPlaceholder: '예: 15000', memoPlaceholder: '예: 점심, 커피, 알바비'
+      amtPlaceholder: '예: 15000', memoPlaceholder: '예: 점심, 커피, 알바비',
+      ui: {
+        "sal.01": "연봉 입력",
+        "sal.02": "세전 연봉",
+        "sal.03": "식대 비과세 월 20만 포함 가정",
+        "sal.04": "만원",
+        "sal.05": "2,800만",
+        "sal.06": "3,600만",
+        "sal.07": "4,500만",
+        "sal.08": "6,000만",
+        "sal.09": "8,000만",
+        "sal.10": "2027년 고용보험 1.0% 개정안 포함",
+        "sal.11": "공포 전 정부안 · 꺼두면 0.9% 유지",
+        "sal.12": "2027년 예상 월 실수령액 (본인 1인 기준)",
+        "sal.13": "2026년 월 실수령",
+        "sal.14": "매달 변화",
+        "sal.15": "월 공제 내역 (2027년 기준)",
+        "sal.16": "2026.02.27 개정 근로소득 간이세액표(1인 본인, 원천징수 100%) + 식대 비과세 월 20만 원 기준 추정치예요. 부양가족·자녀가 있으면 소득세가 더 줄어들어요.",
+        "ins.01": "월급 입력",
+        "ins.02": "월 세전 급여",
+        "ins.03": "만원 단위",
+        "ins.04": "만원",
+        "ins.05": "224만(최저)",
+        "ins.06": "250만",
+        "ins.07": "300만",
+        "ins.08": "400만",
+        "ins.09": "500만",
+        "ins.10": "비과세 식대 등",
+        "ins.11": "건보·고용 제외",
+        "ins.12": "만원",
+        "ins.13": "고용보험 2.0% 개정안 반영",
+        "ins.14": "공포 전 정부안 (근로자 0.9% → 1.0%)",
+        "ins.15": "2027년 매달 더 내는 4대보험 (근로자 몫)",
+        "ins.16": "2026년 합계",
+        "ins.17": "2027년 합계",
+        "ins.18": "보험별 비교 (근로자 부담 기준)",
+        "ins.19": "국민연금 상한은 659만 원·하한은 41만 원 기준(2027년 6월까지). 실제 고지액은 절사 방식에 따라 10~20원 차이가 날 수 있어요.",
+        "free.01": "정산 금액 입력",
+        "free.02": "월 지급액 (세전)",
+        "free.03": "부가세 제외",
+        "free.04": "만원",
+        "free.05": "100만",
+        "free.06": "300만",
+        "free.07": "500만",
+        "free.08": "1,000만",
+        "free.09": "일한 날이 아니라 <strong>돈 받는 날</strong> 기준이에요. 2026년 12월 작업 대금도 2027년 1월에 받으면 2.2%만 떼고 들어와요.",
+        "free.10": "매달 통장에 더 남는 금액 (3.3% → 2.2%)",
+        "free.11": "기존 3.3% 실수령",
+        "free.12": "2027년 2.2% 실수령",
+        "free.13": "꼭 확인하세요",
+        "free.13b": "공포 전",
+        "free.14": "<strong>세금 자체가 줄어드는 건 아니에요.</strong> 미리 떼는 돈만 줄어서 <strong>2028년 5월 종합소득세 신고</strong> 때 덜 낸 만큼 추가 납부하거나 환급이 줄어들어요. 의료보건·보험모집인·방문판매·음료품 배달은 3.3% 그대로예요.",
+        "unemp.01": "이직 조건 입력",
+        "unemp.02": "만 나이",
+        "unemp.03": "소정급여일수 구분",
+        "unemp.04": "50세 미만",
+        "unemp.05": "50세 이상 · 장애인",
+        "unemp.06": "고용보험 가입기간",
+        "unemp.07": "1년 미만",
+        "unemp.08": "1~3년",
+        "unemp.09": "3~5년",
+        "unemp.10": "5~10년",
+        "unemp.11": "10년 이상",
+        "unemp.12": "퇴직 전 월평균 세전 급여",
+        "unemp.13": "1일 8시간 기준",
+        "unemp.14": "만원",
+        "unemp.15": "상한액 103% 연동안 반영",
+        "unemp.16": "공포 전 시행령안 (1일 약 70,568원)",
+        "unemp.17": "2027년 이직 시 총 예상 실업급여",
+        "unemp.18": "1일 수급액",
+        "unemp.19": "지급 일수",
+        "unemp.20": "2027년 상·하한 역전 주의",
+        "unemp.20b": "개정안 공포 전",
+        "unemp.21": "2027년 최저임금(10,700원) 기준 하한액은 <strong>하루 68,480원</strong>(월 30일 약 205만 원)으로 확정됐어요. 현행 시행령 상한액(68,100원)보다 380원 높아 법상 하한액이 우선 적용되고, 정부 입법예고안(103% 연동·약 70,568원)이 공포되면 상한액이 올라가요.",
+        "loan.01": "대출 조건 입력",
+        "loan.02": "대출 원금",
+        "loan.03": "만원 단위",
+        "loan.04": "만원",
+        "loan.05": "1,000만",
+        "loan.06": "3,000만",
+        "loan.07": "5,000만",
+        "loan.08": "1억",
+        "loan.09": "3억",
+        "loan.10": "연 금리",
+        "loan.11": "대출 기간",
+        "loan.12": "년",
+        "loan.13": "상환 방식",
+        "loan.14": "원리금균등",
+        "loan.15": "원금균등",
+        "loan.16": "만기일시",
+        "loan.17": "매달 내는 금액 (원금+이자)",
+        "loan.18": "총 이자",
+        "loan.19": "총 상환액",
+        "eitc.01": "가구·소득 입력",
+        "eitc.02": "가구 유형",
+        "eitc.03": "배우자 소득 300만 기준",
+        "eitc.04": "단독",
+        "eitc.05": "홑벌이",
+        "eitc.06": "맞벌이",
+        "eitc.07": "부부 합산 연 총소득",
+        "eitc.08": "만원 단위",
+        "eitc.09": "만원",
+        "eitc.10": "800만",
+        "eitc.11": "1,500만",
+        "eitc.12": "2,100만",
+        "eitc.13": "3,000만",
+        "eitc.14": "4,000만",
+        "eitc.15": "재산 1.7억 ~ 2.4억 미만",
+        "eitc.16": "켜면 산정액의 50%만 지급 (2.4억 이상 제외)",
+        "eitc.17": "2027년 소득분 예상 근로장려금",
+        "eitc.18": "2026년 기준",
+        "eitc.19": "2027년 대비 차이",
+        "eitc.20": "2027년 바뀌는 기준",
+        "eitc.20b": "공포 전",
+        "eitc.21": "단독 2,600만(최대 180만) · 홑벌이 3,700만(최대 310만) · 맞벌이 5,200만(최대 360만). <strong>개정 기준 첫 정기신청은 2028년 5월</strong>이고, 2027년 5월 신청분(2026년 소득)은 현행 기준이에요.",
+        "sev.01": "근무 기간·급여 입력",
+        "sev.02": "입사일",
+        "sev.03": "퇴직일",
+        "sev.04": "최근 3개월 월평균 세전 급여",
+        "sev.05": "식대 등 포함",
+        "sev.06": "만원",
+        "sev.07": "224만",
+        "sev.08": "250만",
+        "sev.09": "300만",
+        "sev.10": "400만",
+        "sev.11": "연간 상여금·연차수당 합계",
+        "sev.12": "없으면 0",
+        "sev.13": "만원",
+        "sev.14": "예상 법정 퇴직금 (세전)",
+        "sev.15": "총 재직일수",
+        "sev.16": "1일 평균임금",
+        "wage.01": "근무 조건",
+        "wage.02": "하루 근무시간",
+        "wage.03": "휴게시간 제외",
+        "wage.04": "시간",
+        "wage.05": "4시간",
+        "wage.06": "5시간",
+        "wage.07": "6시간",
+        "wage.08": "8시간",
+        "wage.09": "주 근무일수",
+        "wage.10": "주 15시간 이상 주휴",
+        "wage.11": "일",
+        "wage.12": "주 2일",
+        "wage.13": "주 3일",
+        "wage.14": "주 5일",
+        "wage.15": "주휴수당 포함",
+        "wage.16": "주 15시간 이상 개근 시 자동 계산",
+        "wage.17": "2027년 예상 월급 (세전, 시급 10,700원)",
+        "wage.18": "2026년 (10,320원)",
+        "wage.19": "2027년 (10,700원)",
+        "rent.01": "내 월세 조건",
+        "rent.02": "월세 금액",
+        "rent.03": "관리비 제외",
+        "rent.04": "만원",
+        "rent.05": "60만",
+        "rent.06": "85만",
+        "rent.07": "110만",
+        "rent.08": "120만",
+        "rent.09": "연 총급여",
+        "rent.10": "8,000만원 이하 대상",
+        "rent.11": "만원",
+        "rent.12": "3,500만",
+        "rent.13": "5,000만",
+        "rent.14": "6,000만",
+        "rent.15": "7,500만",
+        "rent.16": "청년 해당 (15~34세)",
+        "rent.17": "2027~2029년 지급분 소득 무관 17%",
+        "rent.18": "2027년 지급분부터 늘어나는 공제액",
+        "rent.19": "2026년 기준",
+        "rent.20": "2027년 기준",
+        "loan.hero.equal-pmt": "매달 내는 금액 (원금+이자 동일)",
+        "loan.hero.equal-prin": "첫 달 내는 금액 (점점 줄어듦)",
+        "loan.hero.bullet": "매달 내는 이자 (만기에 원금 상환)",
+      }
     },
     en: {
       title: '2027 Money & Tax Hub',
@@ -2022,7 +2210,180 @@
       memoChips: ['Food', 'Coffee', 'Transit', 'Living', 'Salary'],
       lgAdd: 'Add Entry', copyBtn: 'Copy Summary',
       amtLabel: 'Amount', memoLabel: 'Note',
-      amtPlaceholder: 'e.g. 15000', memoPlaceholder: 'e.g. Lunch, Coffee, Pay'
+      amtPlaceholder: 'e.g. 15000', memoPlaceholder: 'e.g. Lunch, Coffee, Pay',
+      ui: {
+        "sal.01": "Enter Salary",
+        "sal.02": "Gross annual salary",
+        "sal.03": "Assumes ₩200k/mo tax-free meal allowance",
+        "sal.04": "10k KRW",
+        "sal.05": "₩28M",
+        "sal.06": "₩36M",
+        "sal.07": "₩45M",
+        "sal.08": "₩60M",
+        "sal.09": "₩80M",
+        "sal.10": "Include 2027 employment insurance 1.0% bill",
+        "sal.11": "Not-yet-enacted government bill · off keeps 0.9%",
+        "sal.12": "Estimated 2027 monthly take-home (single, no dependents)",
+        "sal.13": "2026 monthly take-home",
+        "sal.14": "Monthly change",
+        "sal.15": "Monthly deductions (2027 basis)",
+        "sal.16": "Estimates based on the Feb 27, 2026 simplified earned-income tax table (single, 100% withholding) plus a ₩200k/month tax-free meal allowance. Income tax is lower with dependents or children.",
+        "ins.01": "Enter Monthly Salary",
+        "ins.02": "Monthly gross pay",
+        "ins.03": "in 10k KRW",
+        "ins.04": "10k KRW",
+        "ins.05": "₩2.24M (min)",
+        "ins.06": "₩2.5M",
+        "ins.07": "₩3M",
+        "ins.08": "₩4M",
+        "ins.09": "₩5M",
+        "ins.10": "Tax-free meal allowance, etc.",
+        "ins.11": "Excl. health & employment ins.",
+        "ins.12": "10k KRW",
+        "ins.13": "Include employment insurance 2.0% bill",
+        "ins.14": "Not-yet-enacted government bill (worker 0.9% → 1.0%)",
+        "ins.15": "Extra 2027 social insurance per month (worker share)",
+        "ins.16": "2026 total",
+        "ins.17": "2027 total",
+        "ins.18": "Comparison by insurance (worker share)",
+        "ins.19": "National pension cap ₩6.59M / floor ₩410k (until June 2027). Actual billed amounts may differ by ₩10–20 depending on rounding.",
+        "free.01": "Enter Payment Amount",
+        "free.02": "Monthly payment (gross)",
+        "free.03": "VAT excluded",
+        "free.04": "10k KRW",
+        "free.05": "₩1M",
+        "free.06": "₩3M",
+        "free.07": "₩5M",
+        "free.08": "₩10M",
+        "free.09": "It's based on the <strong>day you get paid</strong>, not the day you worked. Work done in Dec 2026 paid in Jan 2027 is taxed at only 2.2%.",
+        "free.10": "Extra kept in your account each month (3.3% → 2.2%)",
+        "free.11": "Take-home at 3.3% (before)",
+        "free.12": "2027 take-home at 2.2%",
+        "free.13": "Must read",
+        "free.13b": "Not yet enacted",
+        "free.14": "<strong>This does not cut your total tax.</strong> Only the advance withholding drops, so in the <strong>May 2028 comprehensive income tax filing</strong> you'll pay more or get a smaller refund. Health/medical, insurance agents, door-to-door sales and beverage delivery workers still pay 3.3%.",
+        "unemp.01": "Enter Your Situation",
+        "unemp.02": "Age",
+        "unemp.03": "Sets benefit days",
+        "unemp.04": "Under 50",
+        "unemp.05": "50+ · Disabled",
+        "unemp.06": "Employment insurance period",
+        "unemp.07": "Under 1 yr",
+        "unemp.08": "1–3 yrs",
+        "unemp.09": "3–5 yrs",
+        "unemp.10": "5–10 yrs",
+        "unemp.11": "10+ yrs",
+        "unemp.12": "Average monthly gross pay before leaving",
+        "unemp.13": "8 hrs/day basis",
+        "unemp.14": "10k KRW",
+        "unemp.15": "Include cap linked to 103% bill",
+        "unemp.16": "Not-yet-enacted decree · about ₩70,568/day",
+        "unemp.17": "Estimated total unemployment benefit if you leave in 2027",
+        "unemp.18": "Daily benefit",
+        "unemp.19": "Days paid",
+        "unemp.20": "Caution: 2027 cap below floor",
+        "unemp.20b": "Bill not yet enacted",
+        "unemp.21": "Based on the 2027 minimum wage (₩10,700), the floor is set at <strong>₩68,480/day</strong> (about ₩2.05M per 30 days). It is ₩380 above the current decree cap (₩68,100), so the legal floor applies first; the cap rises if the government's pre-announced bill (103% link, about ₩70,568) is enacted.",
+        "loan.01": "Enter Loan Details",
+        "loan.02": "Loan principal",
+        "loan.03": "in 10k KRW",
+        "loan.04": "10k KRW",
+        "loan.05": "₩10M",
+        "loan.06": "₩30M",
+        "loan.07": "₩50M",
+        "loan.08": "₩100M",
+        "loan.09": "₩300M",
+        "loan.10": "Annual interest rate",
+        "loan.11": "Loan term",
+        "loan.12": "yrs",
+        "loan.13": "Repayment method",
+        "loan.14": "Equal payment",
+        "loan.15": "Equal principal",
+        "loan.16": "Lump sum at maturity",
+        "loan.17": "Monthly payment (principal + interest)",
+        "loan.18": "Total interest",
+        "loan.19": "Total repayment",
+        "eitc.01": "Enter Household & Income",
+        "eitc.02": "Household type",
+        "eitc.03": "Spouse income up to ₩3M",
+        "eitc.04": "Single",
+        "eitc.05": "Single earner",
+        "eitc.06": "Dual earner",
+        "eitc.07": "Combined annual household income",
+        "eitc.08": "in 10k KRW",
+        "eitc.09": "10k KRW",
+        "eitc.10": "₩8M",
+        "eitc.11": "₩15M",
+        "eitc.12": "₩21M",
+        "eitc.13": "₩30M",
+        "eitc.14": "₩40M",
+        "eitc.15": "Assets ₩170M – under ₩240M",
+        "eitc.16": "On: only 50% paid (excluded at ₩240M+)",
+        "eitc.17": "Estimated EITC for 2027 income",
+        "eitc.18": "2026 basis",
+        "eitc.19": "Change in 2027 vs 2026",
+        "eitc.20": "What changes in 2027",
+        "eitc.20b": "Not yet enacted",
+        "eitc.21": "Single ₩26M (max ₩1.8M) · single earner ₩37M (max ₩3.1M) · dual earner ₩52M (max ₩3.6M). <strong>The first regular application under the new rules is May 2028</strong>; the May 2027 round (2026 income) follows current rules.",
+        "sev.01": "Enter Work Period & Pay",
+        "sev.02": "Start date",
+        "sev.03": "Last day",
+        "sev.04": "Average gross monthly pay (last 3 months)",
+        "sev.05": "Incl. meal allowance, etc.",
+        "sev.06": "10k KRW",
+        "sev.07": "₩2.24M",
+        "sev.08": "₩2.5M",
+        "sev.09": "₩3M",
+        "sev.10": "₩4M",
+        "sev.11": "Total annual bonus + leave allowance",
+        "sev.12": "0 if none",
+        "sev.13": "10k KRW",
+        "sev.14": "Estimated statutory severance (gross)",
+        "sev.15": "Total days employed",
+        "sev.16": "Average daily wage",
+        "wage.01": "Work Schedule",
+        "wage.02": "Hours per day",
+        "wage.03": "Excl. breaks",
+        "wage.04": "hrs",
+        "wage.05": "4h",
+        "wage.06": "5h",
+        "wage.07": "6h",
+        "wage.08": "8h",
+        "wage.09": "Days per week",
+        "wage.10": "Weekly rest pay at 15+ hrs/wk",
+        "wage.11": "days",
+        "wage.12": "2 days/wk",
+        "wage.13": "3 days/wk",
+        "wage.14": "5 days/wk",
+        "wage.15": "Include weekly rest pay",
+        "wage.16": "Auto-calculated with 15+ hrs/wk and full attendance",
+        "wage.17": "Estimated 2027 monthly pay (gross, ₩10,700/hr)",
+        "wage.18": "2026 (₩10,320)",
+        "wage.19": "2027 (₩10,700)",
+        "rent.01": "Your Rent Details",
+        "rent.02": "Monthly rent",
+        "rent.03": "Excl. maintenance fees",
+        "rent.04": "10k KRW",
+        "rent.05": "₩600k",
+        "rent.06": "₩850k",
+        "rent.07": "₩1.1M",
+        "rent.08": "₩1.2M",
+        "rent.09": "Annual gross pay",
+        "rent.10": "For income up to ₩80M",
+        "rent.11": "10k KRW",
+        "rent.12": "₩35M",
+        "rent.13": "₩50M",
+        "rent.14": "₩60M",
+        "rent.15": "₩75M",
+        "rent.16": "Youth (15–34)",
+        "rent.17": "2027–2029 payouts: 17% regardless of income",
+        "rent.18": "Increase in tax credit from 2027 payouts",
+        "rent.19": "2026 basis",
+        "rent.20": "2027 basis",
+        "loan.hero.equal-pmt": "Monthly payment (same each month)",
+        "loan.hero.equal-prin": "First month's payment (declines over time)",
+        "loan.hero.bullet": "Monthly interest (principal at maturity)",
+      }
     },
     ja: {
       title: '2027 お金・税金計算機',
@@ -2038,7 +2399,180 @@
       memoChips: ['食費', 'カフェ', '交通', '生活', '給料'],
       lgAdd: '記録を追加', copyBtn: '結果をコピー',
       amtLabel: '金額', memoLabel: 'メモ',
-      amtPlaceholder: '例: 15000', memoPlaceholder: '例: ランチ、コーヒー、給料'
+      amtPlaceholder: '例: 15000', memoPlaceholder: '例: ランチ、コーヒー、給料',
+      ui: {
+        "sal.01": "年収を入力",
+        "sal.02": "税引前の年収",
+        "sal.03": "食事手当 月20万ウォン非課税を含む想定",
+        "sal.04": "万ウォン",
+        "sal.05": "2,800万",
+        "sal.06": "3,600万",
+        "sal.07": "4,500万",
+        "sal.08": "6,000万",
+        "sal.09": "8,000万",
+        "sal.10": "2027年雇用保険1.0%改正案を含む",
+        "sal.11": "公布前の政府案・オフなら0.9%維持",
+        "sal.12": "2027年の予想月手取り額（本人1人の場合）",
+        "sal.13": "2026年の月手取り",
+        "sal.14": "毎月の変化",
+        "sal.15": "月別控除内訳（2027年基準）",
+        "sal.16": "2026.2.27改正の勤労所得税額表（本人1人・源泉徴収100%）＋食事手当月20万ウォン非課税を基準にした推計です。扶養家族・子どもがいると所得税はさらに減ります。",
+        "ins.01": "月給を入力",
+        "ins.02": "月の税引前給与",
+        "ins.03": "万ウォン単位",
+        "ins.04": "万ウォン",
+        "ins.05": "224万(最低)",
+        "ins.06": "250万",
+        "ins.07": "300万",
+        "ins.08": "400万",
+        "ins.09": "500万",
+        "ins.10": "非課税の食事手当など",
+        "ins.11": "健康保険・雇用保険は除外",
+        "ins.12": "万ウォン",
+        "ins.13": "雇用保険2.0%改正案を反映",
+        "ins.14": "公布前の政府案（労働者 0.9% → 1.0%）",
+        "ins.15": "2027年に毎月多く払う4大保険（労働者分）",
+        "ins.16": "2026年合計",
+        "ins.17": "2027年合計",
+        "ins.18": "保険別比較（労働者負担基準）",
+        "ins.19": "国民年金は上限659万ウォン・下限41万ウォン基準（2027年6月まで）。実際の請求額は端数処理により10〜20ウォン差が出ることがあります。",
+        "free.01": "精算金額を入力",
+        "free.02": "月の支給額（税引前）",
+        "free.03": "付加価値税を除く",
+        "free.04": "万ウォン",
+        "free.05": "100万",
+        "free.06": "300万",
+        "free.07": "500万",
+        "free.08": "1,000万",
+        "free.09": "働いた日ではなく<strong>お金を受け取る日</strong>が基準です。2026年12月の作業代金も2027年1月に受け取れば2.2%だけ引かれます。",
+        "free.10": "毎月口座に多く残る金額（3.3% → 2.2%）",
+        "free.11": "従来3.3%の手取り",
+        "free.12": "2027年2.2%の手取り",
+        "free.13": "必ず確認",
+        "free.13b": "公布前",
+        "free.14": "<strong>税金そのものが減るわけではありません。</strong>前もって引かれる分だけが減るため、<strong>2028年5月の総合所得税申告</strong>時に不足分を追加納付するか還付が減ります。医療保健・保険募集人・訪問販売・飲料品配達は3.3%のままです。",
+        "unemp.01": "離職条件を入力",
+        "unemp.02": "満年齢",
+        "unemp.03": "所定給付日数の区分",
+        "unemp.04": "50歳未満",
+        "unemp.05": "50歳以上・障害者",
+        "unemp.06": "雇用保険加入期間",
+        "unemp.07": "1年未満",
+        "unemp.08": "1〜3年",
+        "unemp.09": "3〜5年",
+        "unemp.10": "5〜10年",
+        "unemp.11": "10年以上",
+        "unemp.12": "退職前の月平均税引前給与",
+        "unemp.13": "1日8時間基準",
+        "unemp.14": "万ウォン",
+        "unemp.15": "上限額103%連動案を反映",
+        "unemp.16": "公布前の施行令案（1日約70,568ウォン）",
+        "unemp.17": "2027年離職時の失業給付 総額見込み",
+        "unemp.18": "1日の受給額",
+        "unemp.19": "支給日数",
+        "unemp.20": "2027年 上限・下限の逆転に注意",
+        "unemp.20b": "改正案公布前",
+        "unemp.21": "2027年最低賃金（10,700ウォン）基準の下限額は<strong>1日68,480ウォン</strong>（月30日で約205万ウォン）に確定しました。現行施行令の上限額（68,100ウォン）より380ウォン高く、法律上の下限額が優先適用されます。政府の立法予告案（103%連動・約70,568ウォン）が公布されると上限額が上がります。",
+        "loan.01": "ローンの条件を入力",
+        "loan.02": "借入元金",
+        "loan.03": "万ウォン単位",
+        "loan.04": "万ウォン",
+        "loan.05": "1,000万",
+        "loan.06": "3,000万",
+        "loan.07": "5,000万",
+        "loan.08": "1億",
+        "loan.09": "3億",
+        "loan.10": "年利",
+        "loan.11": "返済期間",
+        "loan.12": "年",
+        "loan.13": "返済方式",
+        "loan.14": "元利均等",
+        "loan.15": "元金均等",
+        "loan.16": "満期一括",
+        "loan.17": "毎月の支払額（元金＋利息）",
+        "loan.18": "利息総額",
+        "loan.19": "返済総額",
+        "eitc.01": "世帯・所得を入力",
+        "eitc.02": "世帯タイプ",
+        "eitc.03": "配偶者所得300万ウォン基準",
+        "eitc.04": "単独",
+        "eitc.05": "片働き",
+        "eitc.06": "共働き",
+        "eitc.07": "夫婦合算の年間総所得",
+        "eitc.08": "万ウォン単位",
+        "eitc.09": "万ウォン",
+        "eitc.10": "800万",
+        "eitc.11": "1,500万",
+        "eitc.12": "2,100万",
+        "eitc.13": "3,000万",
+        "eitc.14": "4,000万",
+        "eitc.15": "財産1.7億〜2.4億未満",
+        "eitc.16": "オンにすると算定額の50%のみ支給（2.4億以上は除外）",
+        "eitc.17": "2027年所得分の勤労奨励金見込み",
+        "eitc.18": "2026年基準",
+        "eitc.19": "2027年との差",
+        "eitc.20": "2027年の変わる基準",
+        "eitc.20b": "公布前",
+        "eitc.21": "単独2,600万（最大180万）・片働き3,700万（最大310万）・共働き5,200万（最大360万）。<strong>改正基準の初回定期申請は2028年5月</strong>で、2027年5月申請分（2026年所得）は現行基準です。",
+        "sev.01": "勤務期間・給与を入力",
+        "sev.02": "入社日",
+        "sev.03": "退職日",
+        "sev.04": "直近3ヶ月の月平均税引前給与",
+        "sev.05": "食事手当などを含む",
+        "sev.06": "万ウォン",
+        "sev.07": "224万",
+        "sev.08": "250万",
+        "sev.09": "300万",
+        "sev.10": "400万",
+        "sev.11": "年間賞与・年次有給手当の合計",
+        "sev.12": "なければ0",
+        "sev.13": "万ウォン",
+        "sev.14": "法定退職金の見込み（税引前）",
+        "sev.15": "総勤務日数",
+        "sev.16": "1日の平均賃金",
+        "wage.01": "勤務条件",
+        "wage.02": "1日の勤務時間",
+        "wage.03": "休憩時間は除く",
+        "wage.04": "時間",
+        "wage.05": "4時間",
+        "wage.06": "5時間",
+        "wage.07": "6時間",
+        "wage.08": "8時間",
+        "wage.09": "週の勤務日数",
+        "wage.10": "週15時間以上で週休手当",
+        "wage.11": "日",
+        "wage.12": "週2日",
+        "wage.13": "週3日",
+        "wage.14": "週5日",
+        "wage.15": "週休手当を含む",
+        "wage.16": "週15時間以上・皆勤で自動計算",
+        "wage.17": "2027年の予想月給（税引前、時給10,700ウォン）",
+        "wage.18": "2026年（10,320ウォン）",
+        "wage.19": "2027年（10,700ウォン）",
+        "rent.01": "家賃の条件",
+        "rent.02": "家賃の金額",
+        "rent.03": "管理費は除く",
+        "rent.04": "万ウォン",
+        "rent.05": "60万",
+        "rent.06": "85万",
+        "rent.07": "110万",
+        "rent.08": "120万",
+        "rent.09": "年間総給与",
+        "rent.10": "8,000万ウォン以下の対象",
+        "rent.11": "万ウォン",
+        "rent.12": "3,500万",
+        "rent.13": "5,000万",
+        "rent.14": "6,000万",
+        "rent.15": "7,500万",
+        "rent.16": "青年該当（15〜34歳）",
+        "rent.17": "2027〜2029年支給分は所得に関係なく17%",
+        "rent.18": "2027年支給分から増える控除額",
+        "rent.19": "2026年基準",
+        "rent.20": "2027年基準",
+        "loan.hero.equal-pmt": "毎月の支払額（元利均等）",
+        "loan.hero.equal-prin": "初月の支払額（徐々に減少）",
+        "loan.hero.bullet": "毎月の利息（満期に元金返済）",
+      }
     },
     zh: {
       title: '2027 理财与税务计算器',
@@ -2054,7 +2588,180 @@
       memoChips: ['餐饮', '咖啡', '交通', '日用', '工资'],
       lgAdd: '添加记录', copyBtn: '复制结果',
       amtLabel: '金额', memoLabel: '备注',
-      amtPlaceholder: '例: 15000', memoPlaceholder: '例: 午餐、咖啡、工资'
+      amtPlaceholder: '例: 15000', memoPlaceholder: '例: 午餐、咖啡、工资',
+      ui: {
+        "sal.01": "输入年薪",
+        "sal.02": "税前年薪",
+        "sal.03": "假设含每月20万韩元免税餐补",
+        "sal.04": "万韩元",
+        "sal.05": "2,800万",
+        "sal.06": "3,600万",
+        "sal.07": "4,500万",
+        "sal.08": "6,000万",
+        "sal.09": "8,000万",
+        "sal.10": "包含2027年就业保险1.0%修正案",
+        "sal.11": "公布前政府案 · 关闭则维持0.9%",
+        "sal.12": "2027年预计月到手工资（本人1人基准）",
+        "sal.13": "2026年月到手",
+        "sal.14": "每月变化",
+        "sal.15": "每月扣除明细（2027年基准）",
+        "sal.16": "以2026.02.27修订的工薪所得税简易税额表（本人1人、预扣100%）和每月20万韩元免税餐补为基准的估算值。有扶养家属或子女时所得税会更低。",
+        "ins.01": "输入月薪",
+        "ins.02": "每月税前工资",
+        "ins.03": "单位：万韩元",
+        "ins.04": "万韩元",
+        "ins.05": "224万(最低)",
+        "ins.06": "250万",
+        "ins.07": "300万",
+        "ins.08": "400万",
+        "ins.09": "500万",
+        "ins.10": "免税餐补等",
+        "ins.11": "排除健保·就业保险",
+        "ins.12": "万韩元",
+        "ins.13": "反映就业保险2.0%修正案",
+        "ins.14": "公布前政府案（劳动者 0.9% → 1.0%）",
+        "ins.15": "2027年每月多缴的四大保险（劳动者部分）",
+        "ins.16": "2026年合计",
+        "ins.17": "2027年合计",
+        "ins.18": "各保险比较（劳动者负担基准）",
+        "ins.19": "国民年金上限659万韩元·下限41万韩元（至2027年6月）。实际通知金额可能因舍去方式相差10~20韩元。",
+        "free.01": "输入结算金额",
+        "free.02": "每月支付额（税前）",
+        "free.03": "不含增值税",
+        "free.04": "万韩元",
+        "free.05": "100万",
+        "free.06": "300万",
+        "free.07": "500万",
+        "free.08": "1,000万",
+        "free.09": "以<strong>收到钱的那天</strong>为基准，而不是工作的那天。2026年12月的款项若在2027年1月收到，只扣2.2%。",
+        "free.10": "每月银行卡多剩的金额（3.3% → 2.2%）",
+        "free.11": "现行3.3%到手",
+        "free.12": "2027年2.2%到手",
+        "free.13": "务必确认",
+        "free.13b": "公布前",
+        "free.14": "<strong>并不是税金本身减少了。</strong>只是预扣的钱变少，<strong>2028年5月综合所得税申报</strong>时需要补缴少缴的部分或退税额减少。医疗保健·保险招募人·上门推销·饮料配送仍是3.3%。",
+        "unemp.01": "输入离职条件",
+        "unemp.02": "周岁",
+        "unemp.03": "区分规定给付天数",
+        "unemp.04": "50岁以下",
+        "unemp.05": "50岁以上·残疾人",
+        "unemp.06": "就业保险参保期间",
+        "unemp.07": "不足1年",
+        "unemp.08": "1~3年",
+        "unemp.09": "3~5年",
+        "unemp.10": "5~10年",
+        "unemp.11": "10年以上",
+        "unemp.12": "离职前月平均税前工资",
+        "unemp.13": "按每日8小时基准",
+        "unemp.14": "万韩元",
+        "unemp.15": "反映上限额103%联动案",
+        "unemp.16": "公布前施行令案（每日约70,568韩元）",
+        "unemp.17": "2027年离职时预计失业保险金总额",
+        "unemp.18": "每日领取额",
+        "unemp.19": "给付天数",
+        "unemp.20": "注意2027年上下限倒挂",
+        "unemp.20b": "修正案公布前",
+        "unemp.21": "按2027年最低时薪（10,700韩元）计算，下限额定为<strong>每日68,480韩元</strong>（每月30天约205万韩元）。比现行施行令上限额（68,100韩元）高380韩元，法律上优先适用下限额；政府立法预告案（103%联动·约70,568韩元）公布后上限额将上调。",
+        "loan.01": "输入贷款条件",
+        "loan.02": "贷款本金",
+        "loan.03": "单位：万韩元",
+        "loan.04": "万韩元",
+        "loan.05": "1,000万",
+        "loan.06": "3,000万",
+        "loan.07": "5,000万",
+        "loan.08": "1亿",
+        "loan.09": "3亿",
+        "loan.10": "年利率",
+        "loan.11": "贷款期限",
+        "loan.12": "年",
+        "loan.13": "还款方式",
+        "loan.14": "等额本息",
+        "loan.15": "等额本金",
+        "loan.16": "到期一次还本",
+        "loan.17": "每月还款额（本金+利息）",
+        "loan.18": "总利息",
+        "loan.19": "总还款额",
+        "eitc.01": "输入家庭·收入",
+        "eitc.02": "家庭类型",
+        "eitc.03": "配偶收入300万基准",
+        "eitc.04": "单身",
+        "eitc.05": "单职工",
+        "eitc.06": "双职工",
+        "eitc.07": "夫妻合计年总收入",
+        "eitc.08": "单位：万韩元",
+        "eitc.09": "万韩元",
+        "eitc.10": "800万",
+        "eitc.11": "1,500万",
+        "eitc.12": "2,100万",
+        "eitc.13": "3,000万",
+        "eitc.14": "4,000万",
+        "eitc.15": "财产1.7亿~2.4亿以下",
+        "eitc.16": "开启则只支付计算额的50%（2.4亿以上除外）",
+        "eitc.17": "2027年所得的勤劳奖励金预计额",
+        "eitc.18": "2026年基准",
+        "eitc.19": "与2027年差异",
+        "eitc.20": "2027年变化的基准",
+        "eitc.20b": "公布前",
+        "eitc.21": "单身2,600万（最多180万）·单职工3,700万（最多310万）·双职工5,200万（最多360万）。<strong>修订基准的首次定期申请为2028年5月</strong>，2027年5月申请部分（2026年收入）适用现行基准。",
+        "sev.01": "输入工作期间·工资",
+        "sev.02": "入职日",
+        "sev.03": "离职日",
+        "sev.04": "最近3个月月平均税前工资",
+        "sev.05": "含餐补等",
+        "sev.06": "万韩元",
+        "sev.07": "224万",
+        "sev.08": "250万",
+        "sev.09": "300万",
+        "sev.10": "400万",
+        "sev.11": "年度奖金·年假津贴合计",
+        "sev.12": "没有则填0",
+        "sev.13": "万韩元",
+        "sev.14": "预计法定退职金（税前）",
+        "sev.15": "总在职天数",
+        "sev.16": "日平均工资",
+        "wage.01": "工作条件",
+        "wage.02": "每日工作时长",
+        "wage.03": "不含休息时间",
+        "wage.04": "小时",
+        "wage.05": "4小时",
+        "wage.06": "5小时",
+        "wage.07": "6小时",
+        "wage.08": "8小时",
+        "wage.09": "每周工作天数",
+        "wage.10": "每周15小时以上享周休津贴",
+        "wage.11": "天",
+        "wage.12": "每周2天",
+        "wage.13": "每周3天",
+        "wage.14": "每周5天",
+        "wage.15": "包含周休津贴",
+        "wage.16": "每周15小时以上全勤时自动计算",
+        "wage.17": "2027年预计月薪（税前，时薪10,700韩元）",
+        "wage.18": "2026年（10,320韩元）",
+        "wage.19": "2027年（10,700韩元）",
+        "rent.01": "我的房租条件",
+        "rent.02": "月租金额",
+        "rent.03": "不含管理费",
+        "rent.04": "万韩元",
+        "rent.05": "60万",
+        "rent.06": "85万",
+        "rent.07": "110万",
+        "rent.08": "120万",
+        "rent.09": "年总工资",
+        "rent.10": "8,000万韩元以下对象",
+        "rent.11": "万韩元",
+        "rent.12": "3,500万",
+        "rent.13": "5,000万",
+        "rent.14": "6,000万",
+        "rent.15": "7,500万",
+        "rent.16": "青年适用（15~34岁）",
+        "rent.17": "2027~2029年支付部分不论收入17%",
+        "rent.18": "自2027年支付起增加的扣除额",
+        "rent.19": "2026年基准",
+        "rent.20": "2027年基准",
+        "loan.hero.equal-pmt": "每月还款额（本息均等）",
+        "loan.hero.equal-prin": "首月还款额（逐月递减）",
+        "loan.hero.bullet": "每月利息（到期还本）",
+      }
     },
     es: {
       title: 'Calculadora 2027',
@@ -2070,7 +2777,180 @@
       memoChips: ['Comida', 'Café', 'Transporte', 'Hogar', 'Sueldo'],
       lgAdd: 'Guardar', copyBtn: 'Copiar resumen',
       amtLabel: 'Monto', memoLabel: 'Nota',
-      amtPlaceholder: 'ej. 15000', memoPlaceholder: 'ej. Almuerzo, Café, Sueldo'
+      amtPlaceholder: 'ej. 15000', memoPlaceholder: 'ej. Almuerzo, Café, Sueldo',
+      ui: {
+        "sal.01": "Ingresa tu salario",
+        "sal.02": "Salario anual bruto",
+        "sal.03": "Incluye 200 mil KRW/mes de comida libre de impuestos",
+        "sal.04": "10 mil KRW",
+        "sal.05": "28 M",
+        "sal.06": "36 M",
+        "sal.07": "45 M",
+        "sal.08": "60 M",
+        "sal.09": "80 M",
+        "sal.10": "Incluir proyecto de seguro de empleo 1.0% (2027)",
+        "sal.11": "Propuesta del Gobierno sin promulgar · desactivado mantiene 0.9%",
+        "sal.12": "Sueldo neto mensual estimado 2027 (1 persona)",
+        "sal.13": "Neto mensual 2026",
+        "sal.14": "Cambio mensual",
+        "sal.15": "Deducciones mensuales (base 2027)",
+        "sal.16": "Estimación basada en la tabla simplificada de impuesto laboral (revisión 27/02/2026, 1 persona, retención 100%) + 200 mil KRW/mes de comida libre de impuestos. Con dependientes o hijos, el impuesto baja más.",
+        "ins.01": "Ingresa tu sueldo mensual",
+        "ins.02": "Salario mensual bruto",
+        "ins.03": "en miles de 10 mil KRW",
+        "ins.04": "10 mil KRW",
+        "ins.05": "2,24 M (mín.)",
+        "ins.06": "2,5 M",
+        "ins.07": "3 M",
+        "ins.08": "4 M",
+        "ins.09": "5 M",
+        "ins.10": "Comida libre de impuestos, etc.",
+        "ins.11": "Excl. salud y empleo",
+        "ins.12": "10 mil KRW",
+        "ins.13": "Aplicar proyecto de seguro de empleo 2.0%",
+        "ins.14": "Propuesta del Gobierno sin promulgar (trabajador 0.9% → 1.0%)",
+        "ins.15": "Seguro social adicional 2027/mes (parte del trabajador)",
+        "ins.16": "Total 2026",
+        "ins.17": "Total 2027",
+        "ins.18": "Comparativa por seguro (parte del trabajador)",
+        "ins.19": "Pensión nacional: tope 6,59 M KRW y mínimo 410 mil KRW (hasta junio de 2027). El monto real puede variar 10–20 KRW según el redondeo.",
+        "free.01": "Ingresa el monto a facturar",
+        "free.02": "Pago mensual (bruto)",
+        "free.03": "Sin IVA",
+        "free.04": "10 mil KRW",
+        "free.05": "1 M",
+        "free.06": "3 M",
+        "free.07": "5 M",
+        "free.08": "10 M",
+        "free.09": "Se basa en el <strong>día en que cobras</strong>, no en el que trabajaste. Si un trabajo de dic. 2026 se cobra en ene. 2027, solo se descuenta el 2.2%.",
+        "free.10": "Dinero extra que queda en tu cuenta al mes (3.3% → 2.2%)",
+        "free.11": "Neto con 3.3% (anterior)",
+        "free.12": "Neto 2027 con 2.2%",
+        "free.13": "Importante",
+        "free.13b": "Sin promulgar",
+        "free.14": "<strong>No reduce el impuesto en sí.</strong> Solo baja la retención anticipada, así que en la <strong>declaración de renta global de mayo de 2028</strong> pagarás más o te devolverán menos. Salud, agentes de seguros, venta puerta a puerta y reparto de bebidas siguen con 3.3%.",
+        "unemp.01": "Ingresa tus condiciones",
+        "unemp.02": "Edad",
+        "unemp.03": "Define los días de prestación",
+        "unemp.04": "Menos de 50",
+        "unemp.05": "50+ · Discapacidad",
+        "unemp.06": "Periodo cotizado (seguro de empleo)",
+        "unemp.07": "Menos de 1 año",
+        "unemp.08": "1–3 años",
+        "unemp.09": "3–5 años",
+        "unemp.10": "5–10 años",
+        "unemp.11": "10+ años",
+        "unemp.12": "Promedio mensual bruto antes de salir",
+        "unemp.13": "Base: 8 h/día",
+        "unemp.14": "10 mil KRW",
+        "unemp.15": "Aplicar proyecto de tope vinculado al 103%",
+        "unemp.16": "Proyecto de decreto sin promulgar (aprox. 70.568 KRW/día)",
+        "unemp.17": "Prestación total estimada por desempleo si sales en 2027",
+        "unemp.18": "Beneficio diario",
+        "unemp.19": "Días de pago",
+        "unemp.20": "Atención: tope y mínimo invertidos en 2027",
+        "unemp.20b": "Sin promulgar",
+        "unemp.21": "Con el salario mínimo de 2027 (10.700 KRW), el mínimo queda fijado en <strong>68.480 KRW/día</strong> (unos 2,05 M KRW por 30 días). Es 380 KRW más alto que el tope del decreto vigente (68.100), por lo que se aplica primero el mínimo legal; el tope subirá si se promulga el proyecto anunciado por el Gobierno (vínculo del 103%, unos 70.568 KRW).",
+        "loan.01": "Ingresa los datos del préstamo",
+        "loan.02": "Capital del préstamo",
+        "loan.03": "en miles de 10 mil KRW",
+        "loan.04": "10 mil KRW",
+        "loan.05": "10 M",
+        "loan.06": "30 M",
+        "loan.07": "50 M",
+        "loan.08": "100 M",
+        "loan.09": "300 M",
+        "loan.10": "Tasa anual",
+        "loan.11": "Plazo",
+        "loan.12": "años",
+        "loan.13": "Forma de pago",
+        "loan.14": "Cuota fija",
+        "loan.15": "Capital fijo",
+        "loan.16": "Pago único al vencimiento",
+        "loan.17": "Pago mensual (capital + interés)",
+        "loan.18": "Interés total",
+        "loan.19": "Total a pagar",
+        "eitc.01": "Ingresa hogar e ingresos",
+        "eitc.02": "Tipo de hogar",
+        "eitc.03": "Ingreso del cónyuge: hasta 3 M KRW",
+        "eitc.04": "Individual",
+        "eitc.05": "Un solo ingreso",
+        "eitc.06": "Dos ingresos",
+        "eitc.07": "Ingreso anual combinado",
+        "eitc.08": "en miles de 10 mil KRW",
+        "eitc.09": "10 mil KRW",
+        "eitc.10": "8 M",
+        "eitc.11": "15 M",
+        "eitc.12": "21 M",
+        "eitc.13": "30 M",
+        "eitc.14": "40 M",
+        "eitc.15": "Patrimonio 170 M – menos de 240 M KRW",
+        "eitc.16": "Activado: se paga solo el 50% (excluido desde 240 M)",
+        "eitc.17": "Crédito EITC estimado (ingresos 2027)",
+        "eitc.18": "Base 2026",
+        "eitc.19": "Diferencia 2027 vs 2026",
+        "eitc.20": "Qué cambia en 2027",
+        "eitc.20b": "Sin promulgar",
+        "eitc.21": "Individual 26 M (máx. 1,8 M) · un ingreso 37 M (máx. 3,1 M) · dos ingresos 52 M (máx. 3,6 M). <strong>La primera solicitud regular con las nuevas reglas es en mayo de 2028</strong>; la ronda de mayo de 2027 (ingresos 2026) sigue las reglas vigentes.",
+        "sev.01": "Ingresa periodo y salario",
+        "sev.02": "Fecha de inicio",
+        "sev.03": "Fecha de salida",
+        "sev.04": "Promedio bruto mensual (últimos 3 meses)",
+        "sev.05": "Incl. comida, etc.",
+        "sev.06": "10 mil KRW",
+        "sev.07": "2,24 M",
+        "sev.08": "2,5 M",
+        "sev.09": "3 M",
+        "sev.10": "4 M",
+        "sev.11": "Total bonos anuales + pago de vacaciones",
+        "sev.12": "0 si no hay",
+        "sev.13": "10 mil KRW",
+        "sev.14": "Liquidación legal estimada (bruto)",
+        "sev.15": "Días trabajados",
+        "sev.16": "Salario diario promedio",
+        "wage.01": "Condiciones de trabajo",
+        "wage.02": "Horas por día",
+        "wage.03": "Sin descansos",
+        "wage.04": "h",
+        "wage.05": "4 h",
+        "wage.06": "5 h",
+        "wage.07": "6 h",
+        "wage.08": "8 h",
+        "wage.09": "Días por semana",
+        "wage.10": "Pago semanal de descanso desde 15 h/sem",
+        "wage.11": "días",
+        "wage.12": "2 d/sem",
+        "wage.13": "3 d/sem",
+        "wage.14": "5 d/sem",
+        "wage.15": "Incluir pago semanal de descanso",
+        "wage.16": "Se calcula automáticamente con 15+ h/sem y asistencia completa",
+        "wage.17": "Pago mensual estimado 2027 (bruto, 10.700 KRW/h)",
+        "wage.18": "2026 (10.320 KRW)",
+        "wage.19": "2027 (10.700 KRW)",
+        "rent.01": "Tus datos de alquiler",
+        "rent.02": "Renta mensual",
+        "rent.03": "Sin gastos de mantenimiento",
+        "rent.04": "10 mil KRW",
+        "rent.05": "0,6 M",
+        "rent.06": "0,85 M",
+        "rent.07": "1,1 M",
+        "rent.08": "1,2 M",
+        "rent.09": "Salario anual bruto",
+        "rent.10": "Para ingresos hasta 80 M KRW",
+        "rent.11": "10 mil KRW",
+        "rent.12": "35 M",
+        "rent.13": "50 M",
+        "rent.14": "60 M",
+        "rent.15": "75 M",
+        "rent.16": "Joven (15–34)",
+        "rent.17": "Pagos 2027–2029: 17% sin importar ingresos",
+        "rent.18": "Aumento de la deducción desde los pagos 2027",
+        "rent.19": "Base 2026",
+        "rent.20": "Base 2027",
+        "loan.hero.equal-pmt": "Pago mensual (igual cada mes)",
+        "loan.hero.equal-prin": "Pago del primer mes (va bajando)",
+        "loan.hero.bullet": "Interés mensual (capital al vencimiento)",
+      }
     },
     vi: {
       title: 'Công cụ Tài chính 2027',
@@ -2086,7 +2966,180 @@
       memoChips: ['Ăn uống', 'Cà phê', 'Đi lại', 'Sinh hoạt', 'Lương'],
       lgAdd: 'Thêm mục', copyBtn: 'Sao chép kết quả',
       amtLabel: 'Số tiền', memoLabel: 'Ghi chú',
-      amtPlaceholder: 'vd: 15000', memoPlaceholder: 'vd: Ăn trưa, Cà phê, Lương'
+      amtPlaceholder: 'vd: 15000', memoPlaceholder: 'vd: Ăn trưa, Cà phê, Lương',
+      ui: {
+        "sal.01": "Nhập lương năm",
+        "sal.02": "Lương năm trước thuế",
+        "sal.03": "Giả định có phụ cấp ăn phi thuế 20 vạn KRW/tháng",
+        "sal.04": "vạn KRW",
+        "sal.05": "28 triệu",
+        "sal.06": "36 triệu",
+        "sal.07": "45 triệu",
+        "sal.08": "60 triệu",
+        "sal.09": "80 triệu",
+        "sal.10": "Gồm dự thảo BHTN 1,0% năm 2027",
+        "sal.11": "Dự thảo Chính phủ chưa ban hành · tắt giữ 0,9%",
+        "sal.12": "Tiền lương ròng tháng 2027 dự kiến (1 người)",
+        "sal.13": "Thực nhận tháng 2026",
+        "sal.14": "Thay đổi mỗi tháng",
+        "sal.15": "Các khoản khấu trừ hàng tháng (chuẩn 2027)",
+        "sal.16": "Ước tính theo bảng thuế thu nhập giản lược sửa đổi 27/02/2026 (1 người, khấu trừ 100%) + phụ cấp ăn 20 vạn KRW/tháng miễn thuế. Có người phụ thuộc hoặc con thì thuế thu nhập giảm thêm.",
+        "ins.01": "Nhập lương tháng",
+        "ins.02": "Lương tháng trước thuế",
+        "ins.03": "đơn vị: vạn KRW",
+        "ins.04": "vạn KRW",
+        "ins.05": "2,24 triệu (tối thiểu)",
+        "ins.06": "2,5 triệu",
+        "ins.07": "3 triệu",
+        "ins.08": "4 triệu",
+        "ins.09": "5 triệu",
+        "ins.10": "Phụ cấp ăn phi thuế...",
+        "ins.11": "Không tính BH y tế & thất nghiệp",
+        "ins.12": "vạn KRW",
+        "ins.13": "Áp dụng dự thảo BHTN 2,0%",
+        "ins.14": "Dự thảo Chính phủ chưa ban hành (người lao động 0,9% → 1,0%)",
+        "ins.15": "Bảo hiểm 4 loại tăng thêm mỗi tháng 2027 (phần người lao động)",
+        "ins.16": "Tổng 2026",
+        "ins.17": "Tổng 2027",
+        "ins.18": "So sánh theo loại bảo hiểm (phần người lao động)",
+        "ins.19": "Lương hưu quốc gia: trần 6,59 triệu KRW, sàn 41 vạn KRW (đến tháng 6/2027). Số thực thu có thể lệch 10–20 KRW tùy cách làm tròn.",
+        "free.01": "Nhập số tiền thanh toán",
+        "free.02": "Số tiền chi trả hàng tháng (trước thuế)",
+        "free.03": "Không gồm VAT",
+        "free.04": "vạn KRW",
+        "free.05": "1 triệu",
+        "free.06": "3 triệu",
+        "free.07": "5 triệu",
+        "free.08": "10 triệu",
+        "free.09": "Tính theo <strong>ngày nhận tiền</strong>, không phải ngày làm việc. Tiền công tháng 12/2026 nếu nhận tháng 1/2027 chỉ bị khấu trừ 2,2%.",
+        "free.10": "Số tiền còn lại thêm mỗi tháng trong tài khoản (3,3% → 2,2%)",
+        "free.11": "Thực nhận 3,3% (cũ)",
+        "free.12": "Thực nhận 2,2% năm 2027",
+        "free.13": "Lưu ý quan trọng",
+        "free.13b": "Chưa ban hành",
+        "free.14": "<strong>Không phải thuế giảm đi.</strong> Chỉ tiền tạm khấu trừ giảm, nên khi <strong>quyết toán thuế thu nhập toàn diện tháng 5/2028</strong> bạn sẽ nộp thêm hoặc được hoàn ít hơn. Y tế, đại lý bảo hiểm, bán hàng rong và giao đồ uống vẫn 3,3%.",
+        "unemp.01": "Nhập điều kiện nghỉ việc",
+        "unemp.02": "Tuổi",
+        "unemp.03": "Phân loại số ngày hưởng",
+        "unemp.04": "Dưới 50 tuổi",
+        "unemp.05": "Từ 50 tuổi · Khuyết tật",
+        "unemp.06": "Thời gian đóng BHTN",
+        "unemp.07": "Dưới 1 năm",
+        "unemp.08": "1–3 năm",
+        "unemp.09": "3–5 năm",
+        "unemp.10": "5–10 năm",
+        "unemp.11": "Từ 10 năm",
+        "unemp.12": "Lương gộp bình quân tháng trước khi nghỉ",
+        "unemp.13": "Chuẩn 8 giờ/ngày",
+        "unemp.14": "vạn KRW",
+        "unemp.15": "Áp dụng dự thảo trần liên kết 103%",
+        "unemp.16": "Dự thảo nghị định chưa ban hành (khoảng 70.568 KRW/ngày)",
+        "unemp.17": "Tổng trợ cấp thất nghiệp dự kiến khi nghỉ việc năm 2027",
+        "unemp.18": "Mức hưởng mỗi ngày",
+        "unemp.19": "Số ngày chi trả",
+        "unemp.20": "Lưu ý: trần thấp hơn sàn năm 2027",
+        "unemp.20b": "Chưa ban hành",
+        "unemp.21": "Theo lương tối thiểu 2027 (10.700 KRW), mức sàn được ấn định <strong>68.480 KRW/ngày</strong> (khoảng 2,05 triệu KRW/30 ngày). Cao hơn trần nghị định hiện hành (68.100 KRW) 380 KRW nên mức sàn luật định được áp dụng trước; trần sẽ tăng nếu dự thảo Chính phủ thông báo (liên kết 103%, khoảng 70.568 KRW) được ban hành.",
+        "loan.01": "Nhập điều kiện vay",
+        "loan.02": "Tiền vay gốc",
+        "loan.03": "đơn vị: vạn KRW",
+        "loan.04": "vạn KRW",
+        "loan.05": "10 triệu",
+        "loan.06": "30 triệu",
+        "loan.07": "50 triệu",
+        "loan.08": "100 triệu",
+        "loan.09": "300 triệu",
+        "loan.10": "Lãi suất năm",
+        "loan.11": "Kỳ hạn vay",
+        "loan.12": "năm",
+        "loan.13": "Cách trả nợ",
+        "loan.14": "Trả đều gốc+lãi",
+        "loan.15": "Gốc đều",
+        "loan.16": "Trả gốc cuối kỳ",
+        "loan.17": "Trả hàng tháng (gốc + lãi)",
+        "loan.18": "Tổng lãi",
+        "loan.19": "Tổng phải trả",
+        "eitc.01": "Nhập hộ gia đình & thu nhập",
+        "eitc.02": "Loại hộ gia đình",
+        "eitc.03": "Thu nhập vợ/chồng chuẩn 3 triệu",
+        "eitc.04": "Độc thân",
+        "eitc.05": "Một thu nhập",
+        "eitc.06": "Hai thu nhập",
+        "eitc.07": "Tổng thu nhập năm của hai vợ chồng",
+        "eitc.08": "đơn vị: vạn KRW",
+        "eitc.09": "vạn KRW",
+        "eitc.10": "8 triệu",
+        "eitc.11": "15 triệu",
+        "eitc.12": "21 triệu",
+        "eitc.13": "30 triệu",
+        "eitc.14": "40 triệu",
+        "eitc.15": "Tài sản 170–dưới 240 triệu KRW",
+        "eitc.16": "Bật: chỉ trả 50% mức tính (từ 240 triệu trở lên không được)",
+        "eitc.17": "Trợ cấp EITC dự kiến cho thu nhập 2027",
+        "eitc.18": "Chuẩn 2026",
+        "eitc.19": "Chênh lệch 2027 so với 2026",
+        "eitc.20": "Tiêu chuẩn thay đổi năm 2027",
+        "eitc.20b": "Chưa ban hành",
+        "eitc.21": "Độc thân 26 triệu (tối đa 1,8 triệu) · một thu nhập 37 triệu (tối đa 3,1 triệu) · hai thu nhập 52 triệu (tối đa 3,6 triệu). <strong>Đợt đăng ký định kỳ đầu tiên theo chuẩn sửa đổi là tháng 5/2028</strong>; đợt tháng 5/2027 (thu nhập 2026) vẫn theo chuẩn hiện hành.",
+        "sev.01": "Nhập thời gian làm việc & lương",
+        "sev.02": "Ngày vào làm",
+        "sev.03": "Ngày nghỉ việc",
+        "sev.04": "Lương gộp bình quân tháng (3 tháng gần nhất)",
+        "sev.05": "Gồm phụ cấp ăn...",
+        "sev.06": "vạn KRW",
+        "sev.07": "2,24 triệu",
+        "sev.08": "2,5 triệu",
+        "sev.09": "3 triệu",
+        "sev.10": "4 triệu",
+        "sev.11": "Tổng thưởng năm + tiền phép năm",
+        "sev.12": "Nhập 0 nếu không có",
+        "sev.13": "vạn KRW",
+        "sev.14": "Trợ cấp thôi việc luật định dự kiến (trước thuế)",
+        "sev.15": "Tổng ngày làm việc",
+        "sev.16": "Lương bình quân ngày",
+        "wage.01": "Điều kiện làm việc",
+        "wage.02": "Giờ làm mỗi ngày",
+        "wage.03": "Không tính giờ nghỉ",
+        "wage.04": "giờ",
+        "wage.05": "4 giờ",
+        "wage.06": "5 giờ",
+        "wage.07": "6 giờ",
+        "wage.08": "8 giờ",
+        "wage.09": "Số ngày làm mỗi tuần",
+        "wage.10": "Tiền nghỉ tuần khi ≥15 giờ/tuần",
+        "wage.11": "ngày",
+        "wage.12": "2 ngày/tuần",
+        "wage.13": "3 ngày/tuần",
+        "wage.14": "5 ngày/tuần",
+        "wage.15": "Gồm tiền nghỉ tuần",
+        "wage.16": "Tự tính khi ≥15 giờ/tuần và đi làm đủ",
+        "wage.17": "Lương tháng 2027 dự kiến (trước thuế, 10.700 KRW/giờ)",
+        "wage.18": "2026 (10.320 KRW)",
+        "wage.19": "2027 (10.700 KRW)",
+        "rent.01": "Điều kiện tiền thuê nhà",
+        "rent.02": "Tiền thuê hàng tháng",
+        "rent.03": "Không gồm phí quản lý",
+        "rent.04": "vạn KRW",
+        "rent.05": "600 nghìn",
+        "rent.06": "850 nghìn",
+        "rent.07": "1,1 triệu",
+        "rent.08": "1,2 triệu",
+        "rent.09": "Tổng lương năm",
+        "rent.10": "Áp dụng cho thu nhập đến 80 triệu KRW",
+        "rent.11": "vạn KRW",
+        "rent.12": "35 triệu",
+        "rent.13": "50 triệu",
+        "rent.14": "60 triệu",
+        "rent.15": "75 triệu",
+        "rent.16": "Thanh niên (15–34 tuổi)",
+        "rent.17": "Kỳ chi trả 2027–2029: 17% không phụ thuộc thu nhập",
+        "rent.18": "Mức khấu trừ tăng từ kỳ chi trả 2027",
+        "rent.19": "Chuẩn 2026",
+        "rent.20": "Chuẩn 2027",
+        "loan.hero.equal-pmt": "Trả hàng tháng (đều nhau)",
+        "loan.hero.equal-prin": "Trả tháng đầu (giảm dần)",
+        "loan.hero.bullet": "Lãi hàng tháng (gốc trả cuối kỳ)",
+      }
     }
   };
 
@@ -2142,6 +3195,16 @@
     document.getElementById('lg-amt').placeholder = t.amtPlaceholder;
     document.getElementById('lg-memo').placeholder = t.memoPlaceholder;
 
+    const ui = t.ui || {};
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = ui[el.dataset.i18n];
+      if (v == null) return;
+      if (v.indexOf('<') !== -1) el.innerHTML = v;
+      else el.textContent = v;
+    });
+    const loanHeroEl = document.getElementById('loan-hero-label');
+    if (loanHeroEl && ui['loan.hero.' + loanMethod]) loanHeroEl.textContent = ui['loan.hero.' + loanMethod];
+
     const sel = document.getElementById('lang-select');
     if (sel) sel.value = lang;
   }
@@ -2156,6 +3219,14 @@
     });
   }
   applyLang(curLang);
+  const loanMethodEl = document.getElementById('loan-method');
+  if (loanMethodEl) {
+    loanMethodEl.addEventListener('click', () => {
+      const t = I18N[curLang] || I18N.en;
+      const el = document.getElementById('loan-hero-label');
+      if (el && t.ui && t.ui['loan.hero.' + loanMethod]) el.textContent = t.ui['loan.hero.' + loanMethod];
+    });
+  }
 })();
 </script>
 </body>

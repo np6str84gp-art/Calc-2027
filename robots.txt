@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://np6str84gp-art.github.io/Calc-2027/sitemap.xml
