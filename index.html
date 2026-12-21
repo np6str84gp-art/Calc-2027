@@ -605,31 +605,24 @@
     justify-content: space-between;
     gap: 12px;
   }
-  .lang-switch {
-    display: inline-flex;
-    background: var(--card);
-    border-radius: 999px;
-    padding: 3px;
-    flex: 0 0 auto;
-  }
-  .lang-btn {
+  .lang-select {
     appearance: none;
+    -webkit-appearance: none;
     border: 0;
-    background: transparent;
-    color: var(--quiet);
+    background: var(--card);
+    color: var(--text);
     font: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
-    min-width: 40px;
-    min-height: 32px;
-    padding: 0 10px;
+    min-height: 36px;
+    padding: 0 12px;
     border-radius: 999px;
     cursor: pointer;
-    transition: background-color 140ms ease-out, color 140ms ease-out;
+    flex: 0 0 auto;
+    outline: none;
   }
-  .lang-btn.active {
-    background: var(--key);
-    color: var(--on-key);
+  .lang-select:focus-visible {
+    box-shadow: 0 0 0 2px var(--key);
   }
 </style>
 </head>
@@ -641,10 +634,14 @@
         <h1 id="site-title">2027 내 돈 계산기</h1>
         <p class="sub" id="site-sub">2026년 12월 21일 기준 · 캘린더 가계부 + 9가지 돈·세금 계산기</p>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" data-lang="ko">KO</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>
+      <select class="lang-select" id="lang-select" aria-label="Language">
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="vi">🇻🇳 Tiếng Việt</option>
+      </select>
     </div>
   </header>
 
@@ -1993,7 +1990,7 @@
   recalcAll();
   renderLedger();
 
-  // KO / EN Language Toggle
+  // 6-Language i18n (KO / EN / JA / ZH / ES / VI)
   const I18N = {
     ko: {
       title: '2027 내 돈 계산기',
@@ -2007,14 +2004,14 @@
       lgInc: '이번 달 수입', lgExp: '이번 달 지출', lgNet: '잔액',
       kindExp: '지출', kindInc: '수입',
       memoChips: ['식비', '카페', '교통', '생활', '월급'],
-      lgAdd: '기록 추가',
+      lgAdd: '기록 추가', copyBtn: '결과 복사하기',
       amtLabel: '금액', memoLabel: '메모',
       amtPlaceholder: '예: 15000', memoPlaceholder: '예: 점심, 커피, 알바비'
     },
     en: {
       title: '2027 Money & Tax Hub',
-      sub: 'Updated Dec 21, 2026 · Calendar Ledger + 9 Korea Tax & Finance Calculators',
-      footer: 'Figures are estimates based on Korea 2027 rules (as of Dec 21, 2026). All entries and ledger data stay privately in your browser.',
+      sub: 'Updated Dec 21, 2026 · Calendar Ledger + 9 Tax & Finance Calculators',
+      footer: 'Estimates based on Korea 2027 rules (as of Dec 21, 2026). All entries and ledger records stay privately in your browser.',
       tabs: {
         ledger: 'Calendar Ledger', sal: 'Net Salary', ins: 'Social Ins.', free: 'Freelance 2.2%',
         unemp: 'Unemployment', loan: 'Loan Calc', eitc: 'EITC Credit', sev: 'Severance', wage: 'Min. Wage', rent: 'Rent Credit'
@@ -2023,15 +2020,90 @@
       lgInc: 'Income', lgExp: 'Expense', lgNet: 'Balance',
       kindExp: 'Expense', kindInc: 'Income',
       memoChips: ['Food', 'Coffee', 'Transit', 'Living', 'Salary'],
-      lgAdd: 'Add Entry',
+      lgAdd: 'Add Entry', copyBtn: 'Copy Summary',
       amtLabel: 'Amount', memoLabel: 'Note',
       amtPlaceholder: 'e.g. 15000', memoPlaceholder: 'e.g. Lunch, Coffee, Pay'
+    },
+    ja: {
+      title: '2027 お金・税金計算機',
+      sub: '2026年12月21日基準 · カレンダー家計簿 + 9種類の計算機',
+      footer: '韓国2027年基準の参考計算です（2026年12月21日確認）。入力内容と家計簿はお使いのブラウザのみに保存されます。',
+      tabs: {
+        ledger: 'カレンダー家計簿', sal: '手取り給与', ins: '社会保険', free: 'フリーランス',
+        unemp: '失業給付', loan: 'ローン利息', eitc: '勤労奨励金', sev: '退職金', wage: '最低賃金', rent: '家賃控除'
+      },
+      week: ['日', '月', '火', '水', '木', '金', '土'],
+      lgInc: '今月の収入', lgExp: '今月の支出', lgNet: '残高',
+      kindExp: '支出', kindInc: '収入',
+      memoChips: ['食費', 'カフェ', '交通', '生活', '給料'],
+      lgAdd: '記録を追加', copyBtn: '結果をコピー',
+      amtLabel: '金額', memoLabel: 'メモ',
+      amtPlaceholder: '例: 15000', memoPlaceholder: '例: ランチ、コーヒー、給料'
+    },
+    zh: {
+      title: '2027 理财与税务计算器',
+      sub: '2026年12月21日更新 · 日历记账本 + 9大财务计算工具',
+      footer: '结果基于韩国2027年参考规则（2026年12月21日确认）。所有记录仅保存在您的本地浏览器中。',
+      tabs: {
+        ledger: '日历记账本', sal: '税后工资', ins: '四大保险', free: '自由职业2.2%',
+        unemp: '失业补助', loan: '贷款利息', eitc: '勤劳奖励金', sev: '退职金', wage: '最低时薪', rent: '房租抵扣'
+      },
+      week: ['日', '一', '二', '三', '四', '五', '六'],
+      lgInc: '本月收入', lgExp: '本月支出', lgNet: '结余',
+      kindExp: '支出', kindInc: '收入',
+      memoChips: ['餐饮', '咖啡', '交通', '日用', '工资'],
+      lgAdd: '添加记录', copyBtn: '复制结果',
+      amtLabel: '金额', memoLabel: '备注',
+      amtPlaceholder: '例: 15000', memoPlaceholder: '例: 午餐、咖啡、工资'
+    },
+    es: {
+      title: 'Calculadora 2027',
+      sub: 'Act. 21 dic 2026 · Agenda de Gastos + 9 Calculadoras',
+      footer: 'Cálculos orientativos según normas de Corea 2027. Todos tus datos se guardan solo en tu navegador.',
+      tabs: {
+        ledger: 'Agenda de Gastos', sal: 'Salario Neto', ins: 'Seguro Social', free: 'Freelance 2.2%',
+        unemp: 'Desempleo', loan: 'Préstamos', eitc: 'Crédito EITC', sev: 'Liquidación', wage: 'Salario Mín.', rent: 'Alquiler'
+      },
+      week: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+      lgInc: 'Ingresos', lgExp: 'Gastos', lgNet: 'Saldo',
+      kindExp: 'Gasto', kindInc: 'Ingreso',
+      memoChips: ['Comida', 'Café', 'Transporte', 'Hogar', 'Sueldo'],
+      lgAdd: 'Guardar', copyBtn: 'Copiar resumen',
+      amtLabel: 'Monto', memoLabel: 'Nota',
+      amtPlaceholder: 'ej. 15000', memoPlaceholder: 'ej. Almuerzo, Café, Sueldo'
+    },
+    vi: {
+      title: 'Công cụ Tài chính 2027',
+      sub: 'Cập nhật 21/12/2026 · Sổ chi tiêu Lịch + 9 Máy tính',
+      footer: 'Kết quả tham khảo theo quy định Hàn Quốc 2027. Mọi dữ liệu chỉ lưu riêng trên trình duyệt của bạn.',
+      tabs: {
+        ledger: 'Sổ chi tiêu Lịch', sal: 'Lương thực nhận', ins: 'Bảo hiểm', free: 'Tự do 2.2%',
+        unemp: 'Thất nghiệp', loan: 'Lãi vay', eitc: 'Trợ cấp EITC', sev: 'Trợ cấp thôi việc', wage: 'Lương tối thiểu', rent: 'Khấu trừ thuê nhà'
+      },
+      week: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+      lgInc: 'Thu nhập', lgExp: 'Chi tiêu', lgNet: 'Số dư',
+      kindExp: 'Chi', kindInc: 'Thu',
+      memoChips: ['Ăn uống', 'Cà phê', 'Đi lại', 'Sinh hoạt', 'Lương'],
+      lgAdd: 'Thêm mục', copyBtn: 'Sao chép kết quả',
+      amtLabel: 'Số tiền', memoLabel: 'Ghi chú',
+      amtPlaceholder: 'vd: 15000', memoPlaceholder: 'vd: Ăn trưa, Cà phê, Lương'
     }
   };
 
+  function detectLang() {
+    const saved = load('site_lang');
+    if (saved && I18N[saved]) return saved;
+    const nav = (navigator.language || 'en').toLowerCase();
+    for (const code of ['ko', 'ja', 'zh', 'es', 'vi', 'en']) {
+      if (nav.startsWith(code)) return code;
+    }
+    return 'en';
+  }
+
   function applyLang(lang) {
-    const t = I18N[lang] || I18N.ko;
+    const t = I18N[lang] || I18N.en;
     document.documentElement.lang = lang;
+    document.title = t.title;
     document.getElementById('site-title').textContent = t.title;
     document.getElementById('site-sub').textContent = t.sub;
     const footerEl = document.querySelector('footer');
@@ -2041,9 +2113,9 @@
       const k = btn.dataset.tab;
       if (t.tabs[k]) btn.textContent = t.tabs[k];
     });
-    const weekSpans = document.querySelectorAll('.cal-week span');
-    weekSpans.forEach((sp, i) => { if (t.week[i]) sp.textContent = t.week[i]; });
-
+    document.querySelectorAll('.cal-week span').forEach((sp, i) => {
+      if (t.week[i]) sp.textContent = t.week[i];
+    });
     const sumKeys = document.querySelectorAll('.ledger-sum .k');
     if (sumKeys.length === 3) {
       sumKeys[0].textContent = t.lgInc;
@@ -2055,14 +2127,14 @@
       kindBtns[0].textContent = t.kindExp;
       kindBtns[1].textContent = t.kindInc;
     }
-    const memoChips = document.querySelectorAll('#lg-memo-chips .chip');
-    memoChips.forEach((c, i) => {
+    document.querySelectorAll('#lg-memo-chips .chip').forEach((c, i) => {
       if (t.memoChips[i]) {
         c.textContent = t.memoChips[i];
         c.dataset.memo = t.memoChips[i];
       }
     });
     document.getElementById('lg-add').textContent = t.lgAdd;
+    document.querySelectorAll('[data-copy]').forEach(b => { b.textContent = t.copyBtn; });
     const amtLbl = document.querySelector('label[for="lg-amt"]');
     if (amtLbl) amtLbl.textContent = t.amtLabel;
     const memoLbl = document.querySelector('label[for="lg-memo"]');
@@ -2070,19 +2142,19 @@
     document.getElementById('lg-amt').placeholder = t.amtPlaceholder;
     document.getElementById('lg-memo').placeholder = t.memoPlaceholder;
 
-    document.querySelectorAll('.lang-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.lang === lang);
-    });
+    const sel = document.getElementById('lang-select');
+    if (sel) sel.value = lang;
   }
 
-  let curLang = load('site_lang') || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      curLang = btn.dataset.lang;
+  let curLang = detectLang();
+  const langSelect = document.getElementById('lang-select');
+  if (langSelect) {
+    langSelect.addEventListener('change', () => {
+      curLang = langSelect.value;
       save('site_lang', curLang);
       applyLang(curLang);
     });
-  });
+  }
   applyLang(curLang);
 })();
 </script>
